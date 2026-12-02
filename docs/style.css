@@ -774,13 +774,51 @@ button.ow-tile:hover, button.ow-tile:focus-visible { transform: translateY(-2px)
 .ow-modal-pair img { width: 100%; display: block; border-radius: 10px; }
 .ow-modal-pair figcaption { margin-top: 6px; font: 500 12.5px var(--mono); color: var(--muted); text-align: center; }
 
-/* ───────── "Go deeper" links to the detail pages (details/) ───────── */
-.deeper { display: flex; align-items: center; gap: 14px; margin-top: 40px; padding: 16px 20px; border-radius: 14px;
-  border: 1px solid var(--line-2); background: var(--card); color: var(--ink); text-decoration: none;
-  transition: border-color .2s, transform .2s; }
-.deeper:hover { border-color: rgba(var(--region-rgb), .55); transform: translateY(-2px); }
-.deeper .k { flex: none; font: 500 11px var(--mono); letter-spacing: .22em; text-transform: uppercase; color: rgb(var(--region-rgb)); }
-.deeper .t { flex: 1; font-size: 15px; color: var(--muted); }
-.deeper:hover .t { color: var(--ink); }
-.deeper .arr { flex: none; font-size: 20px; color: rgb(var(--edit-rgb)); }
+/* ───────── "Go deeper": holographic foil card linking to the detail pages (details/) ─────────
+ * Rainbow border that flows; a foil layer (rainbow bands + glitter) whose shine follows the pointer (--px, --py set in
+ * main.js) and a slight 3D tilt (--rx, --ry). Without JS / with reduced motion it is a static foil card. */
+@property --foil { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.deeper { --px: 50%; --py: 50%; --rx: 0deg; --ry: 0deg;
+  position: relative; isolation: isolate; display: flex; align-items: center; gap: 18px; margin-top: 44px;
+  padding: 22px 26px; border-radius: 18px; color: #fff; text-decoration: none; overflow: hidden;
+  background: #0d0b18; border: 2px solid transparent;
+  background:
+    linear-gradient(135deg, #1b1236, #14102a 50%, #22112c) padding-box,
+    conic-gradient(from var(--foil), #ff6fae, #ffd36f, #7cffc4, #6fd8ff, #7c8cff, #b56cff, #ff6fae) border-box;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.04), 0 14px 40px -18px rgba(181,108,255,.7), 0 0 34px -10px rgba(255,111,174,.45);
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform .25s var(--ease), box-shadow .25s;
+  animation: foil-spin 6s linear infinite; }
+@keyframes foil-spin { to { --foil: 360deg; } }
+/* foil: diagonal rainbow bands that slide with the pointer, plus a fine glitter grain */
+.deeper::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .85;
+  background:
+    repeating-linear-gradient(115deg,
+      rgba(255,111,174,.0) 0%, rgba(255,111,174,.55) 6%, rgba(255,211,111,.55) 12%, rgba(124,255,196,.55) 18%,
+      rgba(111,216,255,.55) 24%, rgba(181,108,255,.55) 30%, rgba(255,111,174,.0) 36%),
+    radial-gradient(rgba(255,255,255,.9) .6px, transparent 1.1px) 0 0 / 5px 5px,
+    radial-gradient(rgba(255,255,255,.6) .5px, transparent 1px) 2px 3px / 7px 7px;
+  background-size: 300% 300%, 5px 5px, 7px 7px;
+  background-position: var(--px) var(--py), 0 0, 2px 3px;
+  mix-blend-mode: screen; filter: saturate(1.4) brightness(1.1);
+  -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.95), rgba(0,0,0,.55));
+          mask-image: linear-gradient(90deg, rgba(0,0,0,.95), rgba(0,0,0,.55));
+  animation: foil-drift 7s ease-in-out infinite alternate; }
+@keyframes foil-drift { from { background-position: 0% 30%, 0 0, 2px 3px; } to { background-position: 100% 70%, 0 0, 2px 3px; } }
+.deeper.is-tracking::before { animation: none; }
+/* shine: a soft white glare under the pointer */
+.deeper::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .0;
+  background: radial-gradient(260px circle at var(--px) var(--py), rgba(255,255,255,.38), rgba(255,255,255,.08) 40%, transparent 65%);
+  mix-blend-mode: overlay; transition: opacity .25s; }
+.deeper:hover { box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 22px 50px -18px rgba(181,108,255,.9), 0 0 50px -8px rgba(255,111,174,.6); }
+.deeper:hover::after { opacity: 1; }
+.deeper:hover::before { opacity: 1; }
+.deeper .k { flex: none; padding: 6px 12px; border-radius: 999px; font: 700 12px var(--mono); letter-spacing: .2em; text-transform: uppercase;
+  color: #120a1f; background: linear-gradient(92deg, #ffd36f, #ff8ac1 45%, #b98cff 80%, #7cd8ff); box-shadow: 0 4px 16px -6px rgba(255,138,193,.8); }
+.deeper .t { flex: 1; font-size: clamp(16px, 1.5vw, 19px); font-weight: 650; letter-spacing: -.01em; color: #fff;
+  text-shadow: 0 1px 10px rgba(0,0,0,.6); }
+.deeper .arr { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; font-size: 20px; color: #fff;
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); transition: transform .25s var(--ease), background .25s; }
+.deeper:hover .arr { transform: translateX(4px); background: rgba(255,255,255,.2); }
 @media (max-width: 620px) { .deeper { flex-wrap: wrap; } .deeper .t { flex-basis: 100%; order: 3; } }
+@media (prefers-reduced-motion: reduce) { .deeper, .deeper::before { animation: none; } .deeper { transform: none; } }

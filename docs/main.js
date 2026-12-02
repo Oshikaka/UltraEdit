@@ -942,9 +942,30 @@
     });
   }
 
+  /* ───────────── "Go deeper" foil cards: shine follows the pointer, slight tilt ───────────── */
+  function initDeeper() {
+    if (reduced) return;
+    const KEYS = ["--px", "--py", "--rx", "--ry"];
+    $$(".deeper").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        const x = clamp((e.clientX - r.left) / r.width), y = clamp((e.clientY - r.top) / r.height);
+        card.classList.add("is-tracking");
+        card.style.setProperty("--px", (x * 100).toFixed(1) + "%");
+        card.style.setProperty("--py", (y * 100).toFixed(1) + "%");
+        card.style.setProperty("--ry", ((x - 0.5) * 8).toFixed(2) + "deg");
+        card.style.setProperty("--rx", ((0.5 - y) * 10).toFixed(2) + "deg");
+      });
+      card.addEventListener("pointerleave", () => {
+        card.classList.remove("is-tracking");
+        KEYS.forEach((k) => card.style.setProperty(k, ""));
+      });
+    });
+  }
+
   /* ───────────── Boot ───────────── */
   const safe = (f) => { try { f(); } catch (err) { console.error(err); } };
   safe(initHero); safe(initGallery); safe(initTraj); safe(initOneWord); safe(initMethod3d); safe(initEquations);
-  safe(initCharts); safe(initSprite); safe(initCursorTrail);
+  safe(initCharts); safe(initSprite); safe(initDeeper); safe(initCursorTrail);
   observeReveals();
 })();
