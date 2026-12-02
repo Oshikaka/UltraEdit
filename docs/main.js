@@ -210,7 +210,7 @@
 
   /* ───────────── Nav ───────────── */
   const nav = $("#nav");
-  const navLinks = $$(".nav-links a");
+  const navLinks = $$('.nav-links a[href^="#"]'); // in-page anchors only (not the Details link)
   const sections = navLinks.map((a) => $(a.getAttribute("href"))).filter(Boolean);
   function updateNav(heroDone) {
     nav.classList.toggle("show", heroDone);

@@ -773,3 +773,14 @@ button.ow-tile:hover, button.ow-tile:focus-visible { transform: translateY(-2px)
 .ow-modal-pair figure { margin: 0; }
 .ow-modal-pair img { width: 100%; display: block; border-radius: 10px; }
 .ow-modal-pair figcaption { margin-top: 6px; font: 500 12.5px var(--mono); color: var(--muted); text-align: center; }
+
+/* ───────── "Go deeper" links to the detail pages (details/) ───────── */
+.deeper { display: flex; align-items: center; gap: 14px; margin-top: 40px; padding: 16px 20px; border-radius: 14px;
+  border: 1px solid var(--line-2); background: var(--card); color: var(--ink); text-decoration: none;
+  transition: border-color .2s, transform .2s; }
+.deeper:hover { border-color: rgba(var(--region-rgb), .55); transform: translateY(-2px); }
+.deeper .k { flex: none; font: 500 11px var(--mono); letter-spacing: .22em; text-transform: uppercase; color: rgb(var(--region-rgb)); }
+.deeper .t { flex: 1; font-size: 15px; color: var(--muted); }
+.deeper:hover .t { color: var(--ink); }
+.deeper .arr { flex: none; font-size: 20px; color: rgb(var(--edit-rgb)); }
+@media (max-width: 620px) { .deeper { flex-wrap: wrap; } .deeper .t { flex-basis: 100%; order: 3; } }

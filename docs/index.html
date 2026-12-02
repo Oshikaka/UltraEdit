@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <link rel="stylesheet" href="style.css?v=20261202a" />
+  <link rel="stylesheet" href="style.css?v=20261202b" />
 </head>
 <body>
   <!-- ───────────────────────── Navigation (appears after the intro) ───────────────────────── -->
@@ -25,6 +25,7 @@
       <a href="#method">Method</a>
       <a href="#sprite">SPRITE</a>
       <a href="#bibtex">BibTeX</a>
+      <a href="details/method/">Details</a>
     </nav>
     <a class="nav-gh" href="https://github.com/Oshikaka/UltraEdit" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>
@@ -244,6 +245,7 @@
             <p class="note" id="chart-vid-note"></p>
           </div>
         </div>
+        <a class="deeper reveal" href="details/results/"><span class="k">Go deeper</span><span class="t">All results: every edit, every benchmark, ablations, seed diversity, zero edits and failure cases</span><span class="arr">→</span></a>
       </div>
     </section>
 
@@ -299,6 +301,7 @@
           <article class="card reveal" style="--accent:124,140,255"><span class="n">05</span><span class="grp">Anchoring</span><h3>Shared keys and values</h3><p>Target queries attend to the source copy's keys and values in selected layers, carrying over identity and appearance.</p></article>
           <article class="card reveal" style="--accent:124,140,255"><span class="n">06</span><span class="grp">Anchoring</span><h3>Scaling back the edit where the copies agree</h3><p>Once μ is fixed, a single step D ← (1 − ω) D moves tokens whose source and target estimates agree most of the way back toward the source.</p></article>
         </div>
+        <a class="deeper reveal" href="details/method/"><span class="k">Go deeper</span><span class="t">The method step by step: the two knobs in a 1-D toy, what FLUX says, and a real edit you can scrub</span><span class="arr">→</span></a>
       </div>
     </section>
 
@@ -379,6 +382,6 @@
   <script src="data/trajectory.js?v=20261123a"></script>
   <script src="data/sprite.js?v=20261123a"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script src="main.js?v=20261202a"></script>
+  <script src="main.js?v=20261202b"></script>
 </body>
 </html>
