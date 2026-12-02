@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <link rel="stylesheet" href="style.css?v=20261123a" />
+  <link rel="stylesheet" href="style.css?v=20261202a" />
 </head>
 <body>
   <!-- ───────────────────────── Navigation (appears after the intro) ───────────────────────── -->
@@ -287,6 +287,10 @@
         <p class="sub-p reveal">The run at six steps, laid out as in the paper. Large tiles: the target's attention to the edit words, with the region μ outlined (dashed: μ₀ from the probes; solid: μ after the step; hatched: scaled back at t<sub>r</sub>). Small tiles: the target's clean estimate (top) and the edit so far, |D| (bottom). Click a step to enlarge.</p>
         <div class="traj reveal" id="traj"></div>
 
+        <h3 class="sub-h reveal" id="oneword-h">Edit one word, keep everything else</h3>
+        <p class="sub-p reveal">A one-word text edit on a cinema sign (FLUX.1-dev, 1024×576). Hover a method to focus it; click an output or difference map to enlarge.</p>
+        <div class="ow reveal" id="oneword"></div>
+
         <div class="cards">
           <article class="card reveal" style="--accent:181,108,255"><span class="n">01</span><span class="grp">Coupling</span><h3>Attention-adaptive region</h3><p>FLUX's own attention to the subject and edit words selects μ before any editing step. No external segmenter.</p></article>
           <article class="card reveal" style="--accent:181,108,255"><span class="n">02</span><span class="grp">Coupling</span><h3>SDE + Posterior inside</h3><p>Tokens in μ start from pure noise. The source follows a forward SDE path; the displacement takes the matching posterior step, so the layout is free to change.</p></article>
@@ -375,6 +379,6 @@
   <script src="data/trajectory.js?v=20261123a"></script>
   <script src="data/sprite.js?v=20261123a"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script src="main.js?v=20261123a"></script>
+  <script src="main.js?v=20261202a"></script>
 </body>
 </html>

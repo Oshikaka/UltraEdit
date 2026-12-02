@@ -722,3 +722,54 @@ a.author:hover { border-color: rgba(var(--region-rgb), .8); }
 .promo { border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: #000; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
 .promo video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
 #video { padding-bottom: clamp(48px, 6vw, 80px); }
+
+/* ───────── One-word edit: "THE ULTIMATE" → "THE ULTRAEDIT" ───────── */
+.ow { margin-top: 8px; padding: clamp(18px, 3vw, 34px); border-radius: 20px; border: 1px solid var(--line);
+  background: radial-gradient(80% 120% at 85% 0%, rgba(181, 108, 255, .12), transparent 60%),
+              radial-gradient(60% 90% at 0% 100%, rgba(255, 111, 174, .07), transparent 60%), #0c0b14; }
+.ow-head { margin: 0; display: flex; flex-direction: column; font: 900 clamp(30px, 4.6vw, 60px)/1.02 var(--font);
+  letter-spacing: -0.055em; color: #f1f0f7; }
+.ow-grad { background: linear-gradient(92deg, #6d63ff 0%, #a768f0 40%, #e87bb8 75%, #f39ab8 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .06em; }
+.ow-prompt { margin: 18px 0 22px; font: 500 clamp(12px, 1.35vw, 16px)/1.4 var(--mono); letter-spacing: .08em; color: #f3c6e4; }
+.ow-prompt i { font-style: normal; color: var(--muted); margin: 0 .5em; }
+.ow-scroll { overflow-x: auto; margin: 0 -4px; padding: 4px; }
+.ow-grid { display: grid; grid-template-columns: repeat(6, minmax(132px, 1fr)); gap: 12px 14px; min-width: 860px; align-items: center; }
+.ow-name { text-align: center; font: 600 15px var(--font); letter-spacing: -0.01em; color: #a7a9b8; transition: opacity .2s; }
+.ow-name--ours { color: #fff; font-weight: 800; }
+.ow-tile { position: relative; padding: 4px; border-radius: 12px; border: 0; background: #ece6d8; cursor: default;
+  box-shadow: 0 8px 26px -14px rgba(0,0,0,.8); transition: opacity .2s, transform .2s; display: block; width: 100%; }
+button.ow-tile { cursor: zoom-in; }
+button.ow-tile:hover, button.ow-tile:focus-visible { transform: translateY(-2px); outline: none; }
+.ow-tile img { display: block; width: 100%; border-radius: 8px; }
+.ow-tile--src { background: linear-gradient(135deg, #c9c4f5, #a9b2f2); }
+.ow-tile--ours { background: linear-gradient(135deg, #f7d77a, #f29ac8 35%, #b58cff 65%, #8fd3f4);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.15), 0 10px 34px -10px rgba(214, 120, 255, .65); }
+.ow-tile--sign img { aspect-ratio: 410 / 75; object-fit: cover; }
+.ow-dim { opacity: .35; }
+.ow-k { grid-column: 1 / -1; margin: 14px 0 0; font: 600 clamp(11px, 1.15vw, 14px) var(--mono); letter-spacing: .28em;
+  text-transform: uppercase; color: #f0a54b; }
+.ow-legend { padding: 10px 12px 8px; display: flex; flex-direction: column; justify-content: center; gap: 8px; aspect-ratio: 662 / 372;
+  background: #0b0a10; box-shadow: 0 0 0 4px #c9c4f5, 0 8px 26px -14px rgba(0,0,0,.8); }
+.ow-legend img { border-radius: 4px; height: 18%; width: 100%; object-fit: fill; }
+.ow-legend span { display: flex; justify-content: space-between; font: 500 12px var(--mono); color: #d6d6e0; }
+.ow-num-k { text-align: center; font: 500 12.5px/1.35 var(--mono); color: #b8bac8; }
+.ow-num { text-align: center; font: 700 clamp(20px, 2.2vw, 28px) var(--mono); letter-spacing: .02em; transition: opacity .2s; }
+.ow-num--bad { color: #ff7d7d; }
+.ow-num--good { color: #7ee09a; }
+.ow-hint { margin: 16px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+.ow-modal { position: fixed; inset: 0; z-index: 200; background: rgba(5, 5, 10, .82); backdrop-filter: blur(6px);
+  display: grid; place-items: center; padding: 16px; }
+.ow-modal[hidden] { display: none; }
+.ow-modal-card { width: min(1400px, 100%); max-height: 100%; overflow: auto; background: #0f0e18; border: 1px solid var(--line-2);
+  border-radius: 16px; padding: 16px; }
+.ow-modal-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 15px; }
+.ow-modal-bar span { font: 600 13px var(--mono); }
+.ow-modal-bar .ow-sp { flex: 1; }
+.ow-modal-bar button { font: 500 13px var(--font); color: var(--ink); background: var(--bg-2); border: 1px solid var(--line-2);
+  border-radius: 8px; padding: 5px 12px; cursor: pointer; }
+.ow-modal-bar button[aria-pressed=true] { background: var(--region); color: #0a0c12; border-color: var(--region); }
+.ow-modal-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 12px; }
+.ow-modal-pair figure { margin: 0; }
+.ow-modal-pair img { width: 100%; display: block; border-radius: 10px; }
+.ow-modal-pair figcaption { margin-top: 6px; font: 500 12.5px var(--mono); color: var(--muted); text-align: center; }

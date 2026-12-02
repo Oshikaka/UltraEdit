@@ -864,9 +864,87 @@
     }, { passive: true });
   }
 
+  /* ───────────── One-word edit ─────────────
+   * Panels are the images embedded in the paper figure; difference maps are mean_RGB |output − source| on a 0..64 magma
+   * scale (black = unchanged). Numbers: the paper's background L1 outside the sign box (FLUX.1-dev, 1024×576). */
+  function initOneWord() {
+    const root = $("#oneword");
+    if (!root) return;
+    const M = "media/oneword/";
+    const COLS = [
+      { id: "source", name: "Source" },
+      { id: "flowedit", name: "FlowEdit", bg: 19.7 },
+      { id: "rfsolver", name: "RF-Solver-Edit", bg: 18.6 },
+      { id: "fireflow", name: "FireFlow", bg: 15.6 },
+      { id: "syncsde", name: "Sync-SDE", bg: 3.4 },
+      { id: "ultraedit", name: "UltraEdit", bg: 2.7, ours: true },
+    ];
+    const EDITS = COLS.filter((c) => c.id !== "source");
+    const tileCls = (c, extra = "") => "ow-tile" + (c.ours ? " ow-tile--ours" : "") + (c.id === "source" ? " ow-tile--src" : "") + extra;
+    const img = (src) => el("img", { src, alt: "", loading: "lazy" });
+    const byCol = {};
+    const tag = (c, n) => { (byCol[c.id] = byCol[c.id] || []).push(n); n.addEventListener("mouseenter", () => focus(c.id)); return n; };
+    const focus = (id) => Object.entries(byCol).forEach(([k, ns]) => ns.forEach((n) => n.classList.toggle("ow-dim", !!id && k !== id)));
+
+    const grid = el("div", { class: "ow-grid", onmouseleave: () => focus(null) });
+    COLS.forEach((c) => grid.append(tag(c, el("div", { class: "ow-name" + (c.ours ? " ow-name--ours" : "") }, c.name))));
+    COLS.forEach((c) => grid.append(tag(c, el(c.id === "source" ? "div" : "button",
+      { class: tileCls(c), "aria-label": c.name + " output", onclick: c.id === "source" ? null : () => open(c, "output") }, img(M + c.id + ".webp")))));
+    COLS.forEach((c) => grid.append(tag(c, el("div", { class: tileCls(c, " ow-tile--sign") }, img(M + c.id + "_sign.webp")))));
+    grid.append(el("p", { class: "ow-k" }, "Difference map · |edited − source| · black = unchanged"));
+    COLS.forEach((c) => grid.append(c.id === "source"
+      ? el("div", { class: "ow-tile ow-tile--src ow-legend" }, el("img", { src: M + "colorbar.webp", alt: "" }), el("span", {}, el("b", {}, "0"), el("b", {}, "64+")))
+      : tag(c, el("button", { class: tileCls(c), "aria-label": c.name + " difference map", onclick: () => open(c, "diff") }, img(M + c.id + "_diff.webp")))));
+    COLS.forEach((c) => grid.append(c.id === "source"
+      ? el("div", { class: "ow-num-k" }, "change outside the sign →")
+      : tag(c, el("div", { class: "ow-num " + (c.bg < 5 ? "ow-num--good" : "ow-num--bad") }, c.bg.toFixed(1)))));
+
+    root.append(
+      el("h3", { class: "ow-head" }, el("span", {}, "Edit one word on the sign."), el("span", { class: "ow-grad" }, "Then see what else changed.")),
+      el("p", { class: "ow-prompt" }, "“THE ULTIMATE PICTURE PALACE” ", el("i", {}, "→"), " “THE ULTRAEDIT PICTURE PALACE”"),
+      el("div", { class: "ow-scroll" }, grid),
+      el("p", { class: "ow-hint" }, "Numbers: mean |Δ| of pixels outside the sign box (paper, FLUX.1-dev, 1024×576); maps computed from the paper's images. " +
+        "FlowEdit, RF-Solver-Edit and FireFlow repaint the whole facade; UltraEdit changes only the word."));
+
+    // enlarged view
+    const name = el("b"), score = el("span"), out = el("img", { alt: "" }), cap = el("figcaption");
+    const vBtn = { output: el("button", { "aria-pressed": "true", onclick: () => show(cur.col, "output") }, "Output"),
+                   diff: el("button", { "aria-pressed": "false", onclick: () => show(cur.col, "diff") }, "Difference") };
+    const modal = el("div", { class: "ow-modal", role: "dialog", hidden: true, onclick: () => close() },
+      el("div", { class: "ow-modal-card", onclick: (e) => e.stopPropagation() },
+        el("div", { class: "ow-modal-bar" }, name, score, el("span", { class: "ow-sp" }), vBtn.output, vBtn.diff,
+          el("button", { "aria-label": "Close", onclick: () => close() }, "✕")),
+        el("div", { class: "ow-modal-pair" },
+          el("figure", {}, el("img", { src: M + "source.webp", alt: "" }), el("figcaption", {}, "Source")),
+          el("figure", {}, out, cap)),
+        el("p", { class: "ow-hint" }, "← → switch method · Esc close")));
+    document.body.append(modal);
+    let cur = null;
+    const show = (col, view) => {
+      cur = { col, view };
+      name.textContent = col.name;
+      score.className = col.bg < 5 ? "ow-num--good" : "ow-num--bad";
+      score.textContent = "outside-sign change " + col.bg.toFixed(1);
+      out.src = M + col.id + (view === "diff" ? "_diff" : "") + ".webp";
+      cap.textContent = col.name + " · " + (view === "diff" ? "|edited − source|" : "output");
+      vBtn.output.setAttribute("aria-pressed", String(view === "output"));
+      vBtn.diff.setAttribute("aria-pressed", String(view === "diff"));
+    };
+    const open = (col, view) => { show(col, view); modal.hidden = false; };
+    const close = () => { modal.hidden = true; cur = null; };
+    addEventListener("keydown", (e) => {
+      if (!cur) return;
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        const i = EDITS.findIndex((c) => c.id === cur.col.id);
+        show(EDITS[(i + (e.key === "ArrowRight" ? 1 : -1) + EDITS.length) % EDITS.length], cur.view);
+      }
+    });
+  }
+
   /* ───────────── Boot ───────────── */
   const safe = (f) => { try { f(); } catch (err) { console.error(err); } };
-  safe(initHero); safe(initGallery); safe(initTraj); safe(initMethod3d); safe(initEquations);
+  safe(initHero); safe(initGallery); safe(initTraj); safe(initOneWord); safe(initMethod3d); safe(initEquations);
   safe(initCharts); safe(initSprite); safe(initCursorTrail);
   observeReveals();
 })();
