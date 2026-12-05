@@ -11,5 +11,5 @@
   <a href="https://arxiv.org/abs/2611.35262">arXiv</a>
 </p>
 
-⏰ Code will be released upon acceptance. Stay tuned!
+⏰ Code will be released soon. Stay tuned!
 For more details, please visit our [project page](https://oshikaka.github.io/UltraEdit/).
