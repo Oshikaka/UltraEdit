@@ -1,0 +1,326 @@
+# UltraEdit video examples (the videos of the paper's teaser and of its qualitative comparison figure).
+# clips: lossless FFV1 files (read with ultraedit.video.read_frames), 832 x 480 at 16 fps; `generated` gives the
+#   prompt / seed / steps / guidance of Wan2.1-generated clips (Euler on Wan's shifted grid with its negative prompt;
+#   regeneration is approximate, the stored frames are the reference).
+# cases: figure label, target prompt, subject phrase in the target prompt (default: the clip's subject), seed,
+#   scale_back (once | every_step), and `show`: the frame indices the notebook displays.
+clips:
+- name: cat
+  file: clips/cat.mkv
+  source: generated with Wan2.1-T2V-1.3B
+  frames: 33
+  fps: 16
+  source_prompt: An orange tabby cat sitting on a wooden floor in a bright living room.
+  subject: cat
+  frames_sha256: 1c3eb1490ce758c41def235db8ae57e85da0d5fcb4090dd98a03b12b61588a59
+  generated:
+    prompt: An orange tabby cat sitting on a wooden floor in a bright living room, looking around, static camera, realistic video.
+    seed: 7
+    steps: 40
+    cfg: 5.0
+    frames: 33
+  file_sha256: b556f7f523bc5ad00bf6db6c0e64069f4289a6e966ec86c10bfad8d2770cb8ce
+- name: black_swan
+  file: clips/black_swan.mkv
+  source: DAVIS 2017 blackswan (24 -> 16 fps by frame index round(1.5 k), center-cropped to 832 x 480)
+  frames: 33
+  fps: 16
+  source_prompt: A black swan swimming in a pond.
+  subject: swan
+  frames_sha256: d1e7266f87f5312a9dd1e4c64a6650c43d3128f6156b9e4f239a92c4d5d9fd92
+  file_sha256: e941e90cbd353e3243c1b0f8456d2a3ae4eaf7bb119f4acf70090156b3025b29
+- name: motorcycle
+  file: clips/motorcycle.mkv
+  source: FiVE-Bench 0080_A_motorcycle (first 41 frames, resized to 832 x 480)
+  frames: 41
+  fps: 16
+  source_prompt: A motorcycle is speeding along a winding mountain road, with cliffs and trees lining the route. The camera quickly follows the motorcycle as it zooms past.
+  subject: A motorcycle
+  frames_sha256: ae21d7cbb81a879e92de67cda9577c92d8370884de7cc61a69ae7321243e2f68
+  file_sha256: 8811b11ed35d8c8c8c61a1584500485e3f7ca327406b709a78bda784bcf97c56
+- name: tram
+  file: clips/tram.mkv
+  source: FiVE-Bench 0082_A_tram (first 41 frames, resized to 832 x 480)
+  frames: 41
+  fps: 16
+  source_prompt: A tram is moving steadily through a snowy city street, with holiday decorations and lights lining the road. The camera slowly follows the tram as it passes by.
+  subject: A tram
+  frames_sha256: cbb6590cd889494eed8b7616a24814383b6e63456453437ce62630bfc8fa78a2
+  file_sha256: 1ecd6593014af4d21e8068a517c04acd9d2674f39436e736bf466889b865eb68
+- name: motorcycle_burnout
+  file: clips/motorcycle_burnout.mkv
+  source: FiVE-Bench 0067_mbike-trick, from DAVIS (first 41 frames, resized to 832 x 480)
+  frames: 41
+  fps: 16
+  source_prompt: A motorcyclist is performing a burnout trick on a motorcycle, creating thick clouds of smoke on an open road near an underpass. The camera remains stationary, capturing the circular tire
+    marks on the asphalt and the surrounding grassy area.
+  subject: motorcyclist
+  frames_sha256: f5fa9ff88d1b79522bd4f9911a29e10449ceb589d12c1cb293017fb1d01dbd05
+  file_sha256: a49e80bc29101335e9c23c3cc66b6038b2c5193b43d99f076613d79144a05a12
+- name: gym_ball
+  file: clips/gym_ball.mkv
+  source: FiVE-Bench 0042_gym-ball, from DAVIS (first 41 frames, resized to 832 x 480)
+  frames: 41
+  fps: 16
+  source_prompt: A man is performing a workout with a heavy gym ball, repeatedly lifting it above his head and then bringing it down in a controlled manner. The exercise takes place in a modern gym environment
+    with motivational posters and equipment in the background. The camera remains stationary, focusing on the man's dynamic movements.
+  subject: a man
+  frames_sha256: af722eda9d21fdb41599731aea9b342311ab18cec0fc003ab3ff04295cd44587
+  file_sha256: d9a131b377291925d3cc967d658b330698fc761c85d23c06416147711c0a594f
+- name: fox
+  file: clips/fox.mkv
+  source: FiVE-Bench 0092_A_fox (first 41 frames, resized to 832 x 480)
+  frames: 41
+  fps: 16
+  source_prompt: A fox is trotting cautiously through a snowy forest, leaving small paw prints behind. The camera follows the fox's movement with a slow pan.
+  subject: A fox
+  frames_sha256: 6cc450671ef8a617f84052aba861d1798c2fc3a3d90797a041b5e1ec92c4d8ab
+  file_sha256: c6325420e76056774e2d10ee067a53cb94ee619b6794972038b93319b6c77cee
+- name: kitchen
+  file: clips/kitchen.mkv
+  source: generated with Wan2.1-T2V-1.3B
+  frames: 41
+  fps: 16
+  source_prompt: A middle-aged man with short gray hair in a blue apron over a white shirt standing behind a kitchen counter with both hands resting on a wooden cutting board, with a bowl of green herbs,
+    some light-green fruits and a red tomato on the counter in a bright white kitchen.
+  subject: a middle-aged man with short gray hair
+  frames_sha256: f2d85e61951319e54862f9b0e8b3377e40b122d42f4053dc73fc17335b5d2ef0
+  generated:
+    prompt: A middle-aged man with short gray hair wearing a blue apron over a white shirt stands behind a kitchen counter with a cutting board, looking at the camera, bright modern kitchen, static camera,
+      fixed shot, realistic video.
+    seed: 102
+    steps: 40
+    cfg: 5.0
+    frames: 41
+  file_sha256: 1de1baa01a0f20a323d1dc52ae715a4c445c7b5f151d4202bac86b0bdf59e1e2
+- name: dancer
+  file: clips/dancer.mkv
+  source: generated with Wan2.1-T2V-1.3B
+  frames: 41
+  fps: 16
+  source_prompt: A woman with black hair in a bun and a white sleeveless dress standing still with arms at the sides in the middle of an empty dance studio with a wooden floor and large windows.
+  subject: a woman with black hair in a bun
+  frames_sha256: baa567ff9da5a7f09fe53c9b3578e9791af8e0401b50ea183b4ea272faf6e9ff
+  generated:
+    prompt: A woman with a black bun wearing a white sleeveless dress stands still in the middle of an empty dance studio with a wooden floor and large windows, full body visible, static camera, fixed shot,
+      realistic video.
+    seed: 103
+    steps: 40
+    cfg: 5.0
+    frames: 41
+  file_sha256: 5186bab800ab8f78aff08f998b21e2da73138c4542af0f0064478ef6ed3ae11f
+- name: cafe
+  file: clips/cafe.mkv
+  source: generated with Wan2.1-T2V-1.3B
+  frames: 41
+  fps: 16
+  source_prompt: A woman with long curly black hair in a denim jacket over a red top sitting at a small round wooden table with her hands around a white coffee cup, looking out of a cafe window.
+  subject: a woman with long curly black hair
+  frames_sha256: e56ea105a62d6e8f22758f33df95f2792a92ea3574b0b00948ee784db8938e54
+  generated:
+    prompt: A woman with curly black hair wearing a denim jacket sits at a small round cafe table with a white coffee cup, looking out of the window, cozy cafe interior, static camera, fixed shot, realistic
+      video.
+    seed: 116
+    steps: 40
+    cfg: 5.0
+    frames: 41
+  file_sha256: 1a00ffeec4f1b350ab3d25ea4c6e2984ff7465fe3f0e4c1987849f83a640d160
+- name: guitarist
+  file: clips/guitarist.mkv
+  source: generated with Wan2.1-T2V-1.3B
+  frames: 41
+  fps: 16
+  source_prompt: A man with dark brown hair and a full beard in a green t-shirt and blue jeans sitting on a stool playing a sunburst acoustic guitar in front of a white brick wall.
+  subject: man
+  frames_sha256: 2b9d1ad2c3ff3ba9d7b8c2df95e10b662c4fec14312586e2a43d4807b97573d9
+  generated:
+    prompt: A man with a short brown beard wearing a green t-shirt sits on a wooden stool playing an acoustic guitar in a room with a white brick wall, full body visible, static camera, fixed shot, realistic
+      video.
+    seed: 118
+    steps: 40
+    cfg: 5.0
+    frames: 41
+  file_sha256: 8900e5eaa1c2178c5a8657219bc89d7546f4a635dc105943648fa0c5d17e8401
+- name: fireball
+  file: clips/fireball.mkv
+  source: NRVBench 0108_gsf18 (first 41 frames, resized to 832 x 480)
+  frames: 41
+  fps: 16
+  source_prompt: A large ball of fire explodes and rolls against a black background. The fire is orange and yellow.
+  subject: fire
+  frames_sha256: 243ca57d48bec6da049a7b0b3b98c9348fc88aff31abd1dcb253ac45242b214a
+  file_sha256: 951d47d67cf031564f1e88850015d30d39fdedae5a8f503a045f57b9af3a6a33
+cases:
+- name: cat_lie_down
+  clip: cat
+  label: 'pose: lying down'
+  target_prompt: An orange tabby cat lying on its side on a wooden floor in a bright living room.
+  seed: 0
+  scale_back: once
+  show:
+  - 0
+  - 32
+- name: cat_knitted_hat
+  clip: cat
+  label: 'add: knitted hat'
+  target_prompt: An orange tabby cat wearing a blue knitted hat sitting on a wooden floor in a bright living room.
+  seed: 1
+  scale_back: once
+  show:
+  - 0
+  - 32
+- name: cat_to_dog
+  clip: cat
+  label: 'swap: dog'
+  target_prompt: A small white dog sitting on a wooden floor in a bright living room.
+  subject_target: dog
+  seed: 0
+  scale_back: once
+  show:
+  - 0
+  - 32
+- name: cat_black
+  clip: cat
+  label: 'color: black'
+  target_prompt: A black cat sitting on a wooden floor in a bright living room.
+  seed: 0
+  scale_back: every_step
+  show:
+  - 24
+  - 32
+- name: cat_kitten
+  clip: cat
+  label: 'age: kitten'
+  target_prompt: A tiny orange tabby kitten sitting on a wooden floor in a bright living room.
+  subject_target: kitten
+  seed: 0
+  scale_back: every_step
+  show:
+  - 0
+  - 32
+- name: cat_plush_toy
+  clip: cat
+  label: 'material: plush toy'
+  target_prompt: An orange plush toy cat sitting on a wooden floor in a bright living room.
+  subject_target: toy
+  seed: 0
+  scale_back: every_step
+  show:
+  - 0
+  - 32
+- name: cat_yawn
+  clip: cat
+  label: 'action: yawning'
+  target_prompt: An orange tabby cat yawning with its mouth wide open, sitting on a wooden floor in a bright living room.
+  seed: 0
+  scale_back: once
+  show:
+  - 28
+  - 14
+- name: motorcycle_to_bicycle
+  clip: motorcycle
+  label: 'swap: bicycle'
+  target_prompt: A bicycle is speeding along a winding mountain road, with cliffs and trees lining the route. The camera quickly follows the bicycle as it zooms past.
+  subject_target: A bicycle
+  seed: 0
+  scale_back: every_step
+  show:
+  - 20
+- name: tram_teal
+  clip: tram
+  label: 'color: teal tram'
+  target_prompt: A teal tram is moving steadily through a snowy city street, with holiday decorations and lights lining the road. The camera slowly follows the tram as it passes by.
+  subject_target: A teal
+  seed: 0
+  scale_back: every_step
+  show:
+  - 20
+- name: kitchen_arms_out
+  clip: kitchen
+  label: 'pose: arms out'
+  target_prompt: A middle-aged man with short gray hair in a blue apron over a white shirt standing behind a kitchen counter with both arms stretched out wide to the sides, a wooden cutting board in front
+    of him, with a bowl of green herbs, some light-green fruits and a red tomato on the counter in a bright white kitchen.
+  seed: 0
+  scale_back: once
+  show:
+  - 20
+- name: swan_to_white_duck
+  clip: black_swan
+  label: 'swap: white duck'
+  target_prompt: A white duck swimming in a pond.
+  subject_target: duck
+  seed: 0
+  scale_back: once
+  show:
+  - 16
+- name: motorcyclist_hologram
+  clip: motorcycle_burnout
+  label: 'material: hologram'
+  target_prompt: A holographic motorcyclist is performing a burnout trick on a motorcycle, creating thick clouds of smoke on an open road near an underpass. The camera remains stationary, capturing the
+    circular tire marks on the asphalt and the surrounding grassy area.
+  subject_target: holographic motorcyclist
+  seed: 0
+  scale_back: every_step
+  show:
+  - 20
+- name: guitarist_cowboy_hat
+  clip: guitarist
+  label: 'add: cowboy hat'
+  target_prompt: A man with dark brown hair and a full beard wearing a brown cowboy hat, in a green t-shirt and blue jeans sitting on a stool playing a sunburst acoustic guitar in front of a white brick
+    wall.
+  seed: 0
+  scale_back: once
+  show:
+  - 20
+- name: gym_metallic_man
+  clip: gym_ball
+  label: 'material: metallic man'
+  target_prompt: A metallic man is performing a workout with a heavy gym ball, repeatedly lifting it above his head and then bringing it down in a controlled manner. The exercise takes place in a modern
+    gym environment with motivational posters and equipment in the background. The camera remains stationary, focusing on the man's dynamic movements.
+  subject_target: A metallic man
+  seed: 0
+  scale_back: every_step
+  show:
+  - 20
+- name: fireball_white_hot
+  clip: fireball
+  label: 'physics: white-hot blast'
+  target_prompt: A massive fireball explosion against a black background. The fire becomes blindingly bright, glowing with an intense white-hot luminosity that saturates the core of the explosion.
+  subject_target: fireball explosion
+  seed: 0
+  scale_back: once
+  show:
+  - 20
+- name: dancer_pirouette
+  clip: dancer
+  label: 'action: pirouette'
+  target_prompt: A woman with black hair in a bun and a white sleeveless dress spinning in a pirouette with arms raised above the head in the middle of an empty dance studio with a wooden floor and large
+    windows.
+  seed: 0
+  scale_back: once
+  show:
+  - 0
+  - 20
+  - 40
+- name: fox_to_robot
+  clip: fox
+  label: 'swap: robot'
+  target_prompt: A robot is navigating cautiously through a snowy forest, leaving small tracks behind. The camera follows the robot's movement with a slow pan.
+  subject_target: A robot
+  seed: 0
+  scale_back: once
+  show:
+  - 0
+  - 20
+  - 40
+- name: cafe_woman_to_cat
+  clip: cafe
+  label: 'swap: tabby cat'
+  target_prompt: A large orange tabby cat sitting at a small round wooden table with her hands around a white coffee cup, looking out of a cafe window.
+  subject_target: a large orange tabby cat
+  seed: 2
+  scale_back: once
+  show:
+  - 0
+  - 20
+  - 40

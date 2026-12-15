@@ -1,0 +1,99 @@
+# Stable Diffusion 3 Medium backbone (paper Supp. Fig. 'SD3 backbone and other domains', (a)); 512x512.
+- name: man_raise_arms
+  label: 'pose: arms raised'
+  image: images/man_red_jeep.png
+  source: SPRITE / Open Images V7 5d73995297c76104
+  seed: 1
+  subject: a man
+  source_prompt: >-
+    A man in his thirties with short brown hair, wearing a navy blue t-shirt, gray shorts and black sneakers, standing
+    with his arms crossed next to a red Jeep Wrangler parked on a sunny driveway with palm trees behind it.
+  target_prompt: >-
+    A man in his thirties with short brown hair, wearing a navy blue t-shirt, gray shorts and black sneakers, standing
+    with both arms raised straight above his head next to a red Jeep Wrangler parked on a sunny driveway with palm
+    trees behind it.
+  instruction: Make the man raise both arms straight above his head.
+- name: woman_hand_to_sunglasses
+  label: 'interaction: hand to sunglasses'
+  image: images/woman_sunglasses.png
+  source: SPRITE / Open Images V7 d86469fcfe1d276b
+  seed: 1
+  subject: a woman
+  source_prompt: >-
+    A woman in her twenties with long straight blonde hair and black sunglasses, her left hand touching the side
+    of her neck, wearing a black blazer, black top and black jeans and holding a blue and white checkered tote bag
+    at her side, in front of a whitewashed brick wall.
+  target_prompt: >-
+    A woman in her twenties with long straight blonde hair and black sunglasses, her left hand pinching the frame
+    of her sunglasses at her temple, wearing a black blazer, black top and black jeans and holding a blue and white
+    checkered tote bag at her side, in front of a whitewashed brick wall.
+  instruction: Have the woman move her raised hand from her neck to the frame of her sunglasses.
+- name: blueberries_spill
+  label: 'state: berries spilled'
+  image: images/blueberries_bowl.png
+  source: SPRITE / Open Images V7 7921321a0fa2edf9
+  seed: 1
+  subject: blueberries
+  source_prompt: >-
+    Fresh dark blueberries and a small round white ceramic bowl on a reddish-brown wooden table, all of the berries
+    heaped inside the bowl, soft daylight.
+  target_prompt: >-
+    Fresh dark blueberries and a small round white ceramic bowl on a reddish-brown wooden table, about half of the
+    berries spilled out and lying loose across the table in front of the bowl, soft daylight.
+  instruction: Spill some of the blueberries out of the bowl onto the table in front of it.
+- name: necklace_to_jade
+  label: 'material: jade necklace'
+  image: images/woman_coral_necklace.png
+  source: SPRITE / Open Images V7 4d20d35e91eb9624
+  seed: 2
+  subject: a necklace
+  source_prompt: >-
+    A woman in her twenties with chin-length wavy copper hair, wearing a necklace of small red coral pieces and
+    a pale yellow sleeveless top, looking at the camera with a serious closed-mouth expression, against a plain
+    light gray background.
+  target_prompt: >-
+    A woman in her twenties with chin-length wavy copper hair, wearing a necklace of small green jade pieces and
+    a pale yellow sleeveless top, looking at the camera with a serious closed-mouth expression, against a plain
+    light gray background.
+  instruction: Make the woman's necklace out of green jade instead of red coral.
+- name: apple_add_leaf
+  label: 'add: a green leaf'
+  image: images/red_apple.png
+  source: SPRITE / Open Images V7 105433f9d808d18e
+  seed: 3
+  subject: a red apple
+  source_prompt: >-
+    A red apple with yellow speckles and a pale green patch around its short brown stem, the stem bare, on a plain
+    white background with a soft shadow beneath it.
+  target_prompt: >-
+    A red apple with yellow speckles and a pale green patch around its short brown stem, a single green leaf growing
+    from the stem, on a plain white background with a soft shadow beneath it.
+  instruction: Add a green leaf to the apple's stem.
+- name: saucer_remove_teaspoon
+  label: 'delete: the teaspoon'
+  image: images/coffee_cup_teaspoon.png
+  source: SPRITE / Open Images V7 2f4369c0a391c437
+  seed: 1
+  subject: a metal teaspoon
+  source_prompt: >-
+    A white porcelain cup of black coffee with a brown lace band below the rim, on a saucer with a brown and white
+    floral pattern with a metal teaspoon lying on it behind the handle, on a slatted wooden table in sunlight, a
+    shiny metal pot on a wooden tray behind it.
+  target_prompt: >-
+    A white porcelain cup of black coffee with a brown lace band below the rim, on a saucer with a brown and white
+    floral pattern with nothing else on it, on a slatted wooden table in sunlight, a shiny metal pot on a wooden
+    tray behind it.
+  instruction: Remove the teaspoon from the saucer.
+- name: shepherd_to_wolf
+  label: 'swap: gray wolf'
+  image: images/german_shepherd_snow.png
+  source: SPRITE / Open Images V7 54201320a8d15ac0
+  seed: 0
+  subject: a German shepherd
+  source_prompt: >-
+    A German shepherd with a tan coat, a dark saddle, a black muzzle and a red collar standing sideways on trampled
+    white snow, its head turned toward the camera, in bright sunlight with a blue shadow on the snow beneath it.
+  target_prompt: >-
+    A gray wolf with thick gray and cream fur standing sideways on trampled white snow, its head turned toward the
+    camera, in bright sunlight with a blue shadow on the snow beneath it.
+  instruction: Replace the German shepherd with a gray wolf.

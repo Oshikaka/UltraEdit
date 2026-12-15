@@ -1,0 +1,25 @@
+# Sound editing with TangoFlux (ultraedit.audio, scripts/edit_audio.py).
+# Pinned versions (tested with Python 3.11 and torch 2.8.0). Install torch first from the platform's index, then
+# this file:
+#   AMD (ROCm 6.4):  pip install torch==2.8.0+rocm6.4 --index-url https://download.pytorch.org/whl/rocm6.4
+#   NVIDIA (CUDA):   pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cu128
+#   pip install -r env/requirements/audio.txt
+# `bash env/install.sh audio` installs this file and speech.txt into one environment (see audio.md).
+diffusers==0.34.0
+transformers==4.51.3
+accelerate==1.6.0
+huggingface_hub==0.36.2
+hf_xet
+tokenizers==0.21.4
+safetensors==0.8.0
+sentencepiece==0.2.2
+protobuf
+numpy==2.2.6
+scipy==1.17.1
+einops==0.8.2
+PyYAML
+tqdm
+Pillow
+librosa==0.11.0
+soundfile==0.14.0
+soxr==1.1.0

@@ -1,0 +1,18 @@
+# A one-word sign edit on FLUX.1-dev at 1024x576 (paper Fig. 'A one-word edit').
+- name: sign_ultimate_to_ultraedit
+  label: ULTIMATE → ULTRAEDIT
+  image: images/cinema_sign.png
+  source: Wikimedia Commons, Oxford UltimatePicturePalace night.jpg (Motacilla), resized to 1024x576
+  seed: 6
+  subject: brown letters
+  source_prompt: >-
+    The facade of a small cinema at night: a long brightly backlit cream sign band with the words "THE ULTIMATE
+    PICTURE PALACE" in large dark brown sans-serif capital letters, under a white cornice with a row of small rectangular
+    blocks, above four white columns, two pairs of white doors and a lit entrance with a red panel, round windows
+    and a black and white checkered floor.
+  target_prompt: >-
+    The facade of a small cinema at night: a long brightly backlit cream sign band with the words "THE UltraEdit
+    PICTURE PALACE" in large dark brown sans-serif capital letters, under a white cornice with a row of small rectangular
+    blocks, above four white columns, two pairs of white doors and a lit entrance with a red panel, round windows
+    and a black and white checkered floor.
+  instruction: change the word "ULTIMATE" on the sign into "ULTRAEDIT"

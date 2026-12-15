@@ -1,0 +1,72 @@
+# UltraEdit column of the image half of the paper's qualitative comparison (Fig. 'Qualitative comparison on images and video').
+- name: coffee_to_matcha
+  label: 'swap: coffee → matcha latte'
+  image: images/milky_coffee.png
+  source: SPRITE / Open Images V7 1c96ad5149992b7a
+  seed: 0
+  subject: light brown milky coffee
+  source_prompt: >-
+    A white porcelain cup with its handle on the right, filled with light brown milky coffee, seen from directly
+    above on a black table.
+  target_prompt: >-
+    A white porcelain cup with its handle on the right, filled with bright green frothy matcha latte, seen from
+    directly above on a black table.
+  instruction: Replace the coffee with matcha latte.
+- name: necklace_to_jade
+  label: 'material: coral → jade'
+  image: images/woman_coral_necklace.png
+  source: SPRITE / Open Images V7 4d20d35e91eb9624
+  seed: 0
+  subject: a necklace
+  source_prompt: >-
+    A woman in her twenties with chin-length wavy copper hair, wearing a necklace of small red coral pieces and
+    a pale yellow sleeveless top, looking at the camera with a serious closed-mouth expression, against a plain
+    light gray background.
+  target_prompt: >-
+    A woman in her twenties with chin-length wavy copper hair, wearing a necklace of small green jade pieces and
+    a pale yellow sleeveless top, looking at the camera with a serious closed-mouth expression, against a plain
+    light gray background.
+  instruction: Make the woman's necklace out of green jade instead of red coral.
+- name: panda_stand_up
+  label: 'pose: sitting → standing'
+  image: images/panda_heart.png
+  source: SPRITE / SynPS paper figure (generated with FLUX.1-dev)
+  seed: 3
+  subject: a panda
+  source_prompt: >-
+    A fluffy baby panda bear with black ears, black eye patches and black legs is sitting on the ground covered
+    with orange autumn leaves, holding a glossy red heart to its chest, in a blurred golden autumn forest.
+  target_prompt: >-
+    A fluffy baby panda bear with black ears, black eye patches and black legs is standing upright on its two hind
+    legs on the ground covered with orange autumn leaves, holding a glossy red heart to its chest, in a blurred
+    golden autumn forest.
+  instruction: make the panda stand up
+- name: hands_on_hips
+  label: 'pose: hands on hips'
+  image: images/man_navy_vest.png
+  source: SPRITE / SynPS paper figure (generated with FLUX.1-dev)
+  seed: 0
+  subject: a man
+  source_prompt: >-
+    A man with short brown hair, wearing a shiny dark navy vest over a white short-sleeved shirt and a black belt,
+    seen from behind, with his hands behind his back, in front of a plain dark brown background.
+  target_prompt: >-
+    A man with short brown hair, wearing a shiny dark navy vest over a white short-sleeved shirt and a black belt,
+    seen from behind, with his hands placed on his hips with his elbows bent outward, in front of a plain dark brown
+    background.
+  instruction: move the man's hands from behind his back to his hips
+- name: suit_to_light_tan
+  label: 'color: charcoal → light tan suit'
+  image: images/man_charcoal_suit.png
+  source: SPRITE / Open Images V7 f46c234267ae624a
+  seed: 0
+  subject: a pinstripe suit
+  source_prompt: >-
+    A man in his thirties with short brown hair swept to the side, wearing a charcoal gray pinstripe suit, a pale
+    lavender shirt and a paisley tie, grinning at the camera with his hand curled in a loose fist under his chin,
+    against a plain white background.
+  target_prompt: >-
+    A man in his thirties with short brown hair swept to the side, wearing a light tan pinstripe suit, a pale lavender
+    shirt and a paisley tie, grinning at the camera with his hand curled in a loose fist under his chin, against
+    a plain white background.
+  instruction: Make the man's suit light tan.

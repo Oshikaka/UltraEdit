@@ -1,0 +1,84 @@
+# Non-photo images on FLUX.1-dev (paper Supp. Fig. 'SD3 backbone and other domains', (b)).
+- name: hound_sniff_ground
+  label: 'oil painting: sniff the ground'
+  image: images/hound_oil_painting.png
+  source: Rosa Bonheur, A Limier Briquet Hound (ca. 1856), The Metropolitan Museum of Art 435704
+  seed: 0
+  subject: a hound
+  source_prompt: >-
+    An oil painting of a white hound with brown patches, a brown head, long floppy ears and a leather collar, standing
+    on all four legs with its head raised, in a dim forest clearing with grass and brown undergrowth, with soft
+    visible brushstrokes.
+  target_prompt: >-
+    An oil painting of a white hound with brown patches, a brown head, long floppy ears and a leather collar, standing
+    on all four legs with its head lowered and its nose touching the ground, in a dim forest clearing with grass
+    and brown undergrowth, with soft visible brushstrokes.
+  instruction: Make the dog lower its head to sniff the ground.
+- name: cat_close_eyes
+  label: 'ink painting: close eyes'
+  image: images/cat_ink_painting.png
+  source: Zhu Ling, Black Cat and Narcissus (19th century), The Metropolitan Museum of Art 36075
+  seed: 2
+  subject: a cat
+  source_prompt: >-
+    A traditional Chinese ink and colour painting on paper of a black cat with a white face and white chest, lying
+    curled up on a pale pink rock with its yellow eyes wide open, with pink blossoms at the right.
+  target_prompt: >-
+    A traditional Chinese ink and colour painting on paper of a black cat with a white face and white chest, lying
+    curled up on a pale pink rock with its eyes closed in sleep, with pink blossoms at the right.
+  instruction: Make the cat close its eyes and sleep.
+- name: falcon_spread_wings
+  label: 'woodblock print: wings spread'
+  image: images/falcon_woodblock_print.png
+  source: Isoda Koryusai, The White Falcon (1780), Art Institute of Chicago 59200
+  seed: 0
+  subject: a falcon
+  source_prompt: >-
+    A Japanese woodblock print of a white falcon with a gray scale-like feather pattern and yellow eyes, perched
+    upright on a gray rock with its wings folded, against a black background with large green banana leaves and
+    red chrysanthemums at the right.
+  target_prompt: >-
+    A Japanese woodblock print of a white falcon with a gray scale-like feather pattern and yellow eyes, perched
+    on a gray rock with its wings spread wide open, against a black background with large green banana leaves and
+    red chrysanthemums at the right.
+  instruction: Make the falcon spread its wings.
+- name: monkey_raise_arm
+  label: 'engraving: arm raised'
+  image: images/monkey_engraving.png
+  source: Franz Brun, A Chained Monkey (1559/1596), Art Institute of Chicago 60665
+  seed: 0
+  subject: a monkey
+  source_prompt: >-
+    A black ink engraving with fine hatching on cream paper of a shaggy monkey on a chain, sitting hunched and holding
+    a plant stem in both hands, next to a tree stump, with small flowers on the ground.
+  target_prompt: >-
+    A black ink engraving with fine hatching on cream paper of a shaggy monkey on a chain, sitting and raising one
+    arm high above its head, next to a tree stump, with small flowers on the ground.
+  instruction: Make the monkey raise one arm above its head.
+- name: dachshund_lie_down
+  label: 'illustration: lie down'
+  image: images/dachshund_illustration.png
+  source: Cecil Aldin, Gentle Protestation (1902), Wikimedia Commons
+  seed: 2
+  subject: a dachshund
+  source_prompt: >-
+    A gray pencil and wash book illustration with a thin hand-drawn frame of a dachshund with long floppy ears and
+    a ribbon bow at its neck, sitting up on its hind legs begging with its front paws raised, on a rumpled white
+    cushion.
+  target_prompt: >-
+    A gray pencil and wash book illustration with a thin hand-drawn frame of a dachshund with long floppy ears and
+    a ribbon bow at its neck, lying flat with its chin resting on its front paws, on a rumpled white cushion.
+  instruction: Make the dachshund lie down on the cushion.
+- name: bird_spread_wings
+  label: '3D render: wings spread'
+  image: images/bird_3d_render.png
+  source: Big Buck Bunny (Blender Foundation, 2008), frame from Wikimedia Commons
+  seed: 0
+  subject: a bird
+  source_prompt: >-
+    A 3D-rendered cartoon of a plump purple-gray bird with big eyes and an orange beak, perched on a bare branch
+    with its wings folded against its body, with a blue sky and green treetops below.
+  target_prompt: >-
+    A 3D-rendered cartoon of a plump purple-gray bird with big eyes and an orange beak, perched on a bare branch
+    with its wings spread wide open to the sides, with a blue sky and green treetops below.
+  instruction: Make the bird spread its wings.

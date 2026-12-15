@@ -1,0 +1,237 @@
+# The three image rows of the paper's teaser (FLUX.1-dev); seed = the seed of each cell. The I -> * edits start
+# from neon_i.png, the output of neon_s_to_i (seed 0). neon_i_to_i is a zero edit (target prompt = source prompt).
+# The two move cells of the bear row are in move.yaml.
+- name: neon_ultimate_to_ultraedit
+  row: neon
+  label: Ultimate → UltraEdit
+  seed: 1
+  image: inputs/neon_ultimate.png
+  source: generated with FLUX.1-dev
+  subject: neon sign
+  source_prompt: A glowing pink neon sign spelling the word "Ultimate" in cursive script, mounted on a red brick wall at night,
+    photo. This single word is the only text anywhere in the image.
+  target_prompt: A glowing pink neon sign spelling the word "UltraEdit" in cursive script, mounted on a red brick wall at
+    night, photo. This single word is the only text anywhere in the image.
+- name: neon_s_to_i
+  row: neon
+  label: S → I
+  seed: 0
+  image: inputs/neon_s.png
+  source: SynPS paper figure (Chen et al., 2026), generated with FLUX.1-dev
+  subject: neon light tube
+  source_prompt: A glowing bright blue neon light tube in the shape of the capital letter "S", mounted on a square blue sign
+    panel with a thin dark frame on a pole, at night in front of dark blurred city buildings with small warm lights.
+  target_prompt: A glowing bright blue neon light tube in the shape of the capital letter "I" (one single straight vertical
+    stroke), mounted on a square blue sign panel with a thin dark frame on a pole, at night in front of dark blurred city
+    buildings with small warm lights.
+- name: neon_i_to_heart
+  row: neon
+  label: I → ♥
+  seed: 0
+  image: inputs/neon_i.png
+  source: UltraEdit output of neon_s_to_i, seed 0
+  subject: neon light tube
+  source_prompt: A glowing bright blue neon light tube in the shape of the capital letter "I" (one single straight vertical
+    stroke), mounted on a square blue sign panel with a thin dark frame on a pole, at night in front of dark blurred city
+    buildings with small warm lights.
+  target_prompt: A glowing bright blue neon light tube in the shape of a heart (two rounded lobes at the top meeting in a
+    point at the bottom), mounted on a square blue sign panel with a thin dark frame on a pole, at night in front of dark
+    blurred city buildings with small warm lights.
+- name: neon_i_to_e
+  row: neon
+  label: I → E
+  seed: 0
+  image: inputs/neon_i.png
+  source: UltraEdit output of neon_s_to_i, seed 0
+  subject: neon light tube
+  source_prompt: A glowing bright blue neon light tube in the shape of the capital letter "I" (one single straight vertical
+    stroke), mounted on a square blue sign panel with a thin dark frame on a pole, at night in front of dark blurred city
+    buildings with small warm lights.
+  target_prompt: 'A glowing bright blue neon light tube in the shape of the capital letter "E" (one vertical stroke with three
+    horizontal bars to the right: top, middle and bottom), mounted on a square blue sign panel with a thin dark frame on a
+    pole, at night in front of dark blurred city buildings with small warm lights.'
+- name: neon_i_to_d
+  row: neon
+  label: I → D
+  seed: 0
+  image: inputs/neon_i.png
+  source: UltraEdit output of neon_s_to_i, seed 0
+  subject: neon light tube
+  source_prompt: A glowing bright blue neon light tube in the shape of the capital letter "I" (one single straight vertical
+    stroke), mounted on a square blue sign panel with a thin dark frame on a pole, at night in front of dark blurred city
+    buildings with small warm lights.
+  target_prompt: A glowing bright blue neon light tube in the shape of the capital letter "D" (one vertical stroke with a
+    closed half-round curve on its right side), mounted on a square blue sign panel with a thin dark frame on a pole, at night
+    in front of dark blurred city buildings with small warm lights.
+- name: neon_i_to_i
+  row: neon
+  label: I → I (zero edit)
+  seed: 0
+  image: inputs/neon_i.png
+  source: UltraEdit output of neon_s_to_i, seed 0
+  subject: neon light tube
+  source_prompt: A glowing bright blue neon light tube in the shape of the capital letter "I" (one single straight vertical
+    stroke), mounted on a square blue sign panel with a thin dark frame on a pole, at night in front of dark blurred city
+    buildings with small warm lights.
+  target_prompt: A glowing bright blue neon light tube in the shape of the capital letter "I" (one single straight vertical
+    stroke), mounted on a square blue sign panel with a thin dark frame on a pole, at night in front of dark blurred city
+    buildings with small warm lights.
+- name: neon_i_to_t
+  row: neon
+  label: I → T
+  seed: 0
+  image: inputs/neon_i.png
+  source: UltraEdit output of neon_s_to_i, seed 0
+  subject: neon light tube
+  source_prompt: A glowing bright blue neon light tube in the shape of the capital letter "I" (one single straight vertical
+    stroke), mounted on a square blue sign panel with a thin dark frame on a pole, at night in front of dark blurred city
+    buildings with small warm lights.
+  target_prompt: A glowing bright blue neon light tube in the shape of the capital letter "T" (one horizontal bar across the
+    top with one vertical stroke down from its middle), mounted on a square blue sign panel with a thin dark frame on a pole,
+    at night in front of dark blurred city buildings with small warm lights.
+- name: bear_lie_down
+  row: bear
+  label: 'pose: lying down'
+  seed: 5
+  image: inputs/bear.png
+  source: Open Images V7 835f500b4f18425a
+  subject: a black bear
+  source_prompt: A black bear with glossy black fur, a tan muzzle and round ears, walking toward the camera on all four legs,
+    on a green lawn dotted with small white clover flowers, with large gray boulders and dark evergreen trees behind it and
+    a brown wooden shingle wall at the right edge.
+  target_prompt: A black bear with glossy black fur, a tan muzzle and round ears, lying flat on its belly on the grass with
+    its head resting on its outstretched front paws, on a green lawn dotted with small white clover flowers, with large gray
+    boulders and dark evergreen trees behind it and a brown wooden shingle wall at the right edge.
+- name: bear_add_basket
+  row: bear
+  label: 'add: basket'
+  seed: 3
+  image: inputs/bear.png
+  source: Open Images V7 835f500b4f18425a
+  subject: a black bear
+  source_prompt: A black bear with glossy black fur, a tan muzzle and round ears, walking toward the camera on all four legs
+    across open grass, on a green lawn dotted with small white clover flowers, with large gray boulders and dark evergreen
+    trees behind it and a brown wooden shingle wall at the right edge.
+  target_prompt: A black bear with glossy black fur, a tan muzzle and round ears, walking toward the camera on all four legs
+    past a woven wicker picnic basket standing on the grass beside its front paws, on a green lawn dotted with small white
+    clover flowers, with large gray boulders and dark evergreen trees behind it and a brown wooden shingle wall at the right
+    edge.
+- name: bear_delete_boulders
+  row: bear
+  label: 'delete: boulders'
+  seed: 3
+  image: inputs/bear.png
+  source: Open Images V7 835f500b4f18425a
+  subject: large gray boulders
+  source_prompt: A black bear with glossy black fur, a tan muzzle and round ears, walking toward the camera on all four legs,
+    on a green lawn dotted with small white clover flowers, with large gray boulders and dark evergreen trees behind it and
+    a brown wooden shingle wall at the right edge.
+  target_prompt: A black bear with glossy black fur, a tan muzzle and round ears, walking toward the camera on all four legs,
+    on a green lawn dotted with small white clover flowers, with only dark evergreen trees and a grassy slope behind it and
+    a brown wooden shingle wall at the right edge.
+- name: bear_delete_wall
+  row: bear
+  label: 'delete: wall'
+  seed: 6
+  image: inputs/bear.png
+  source: Open Images V7 835f500b4f18425a
+  subject: a brown wooden shingle wall
+  source_prompt: A black bear with glossy black fur, a tan muzzle and round ears, walking toward the camera on all four legs,
+    on a green lawn dotted with small white clover flowers, with large gray boulders and dark evergreen trees behind it and
+    a brown wooden shingle wall at the right edge.
+  target_prompt: A black bear with glossy black fur, a tan muzzle and round ears, walking toward the camera on all four legs,
+    on a green lawn dotted with small white clover flowers, with large gray boulders and dark evergreen trees behind it and
+    more open lawn and evergreen trees at the right edge.
+- name: bear_to_wolf
+  row: bear
+  label: 'swap: wolf'
+  seed: 2
+  image: inputs/bear.png
+  source: Open Images V7 835f500b4f18425a
+  subject: a black bear
+  source_prompt: A black bear with glossy black fur, a tan muzzle and round ears, walking toward the camera on all four legs,
+    on a green lawn dotted with small white clover flowers, with large gray boulders and dark evergreen trees behind it and
+    a brown wooden shingle wall at the right edge.
+  target_prompt: A gray wolf with thick gray and cream fur, a long snout and pointed ears, walking toward the camera on all
+    four legs, on a green lawn dotted with small white clover flowers, with large gray boulders and dark evergreen trees behind
+    it and a brown wooden shingle wall at the right edge.
+- name: woman_let_go_of_hair
+  row: woman
+  label: 'pose: let go of hair'
+  seed: 0
+  image: inputs/woman.png
+  source: SynPS paper figure (Chen et al., 2026), generated with FLUX.1-dev
+  subject: a woman
+  source_prompt: A portrait of a young woman in her twenties with long wavy auburn brown hair, green eyes and full lips, wearing
+    a sage green top, holding her hair with her hands, in front of a plain muted green-gray background.
+  target_prompt: A portrait of a young woman in her twenties with long wavy auburn brown hair, green eyes and full lips, wearing
+    a sage green top, with her arms lowered and her hair hanging down freely over her shoulders, in front of a plain muted
+    green-gray background.
+- name: woman_cover_mouth
+  row: woman
+  label: 'gesture: cover mouth'
+  seed: 0
+  image: inputs/woman.png
+  source: SynPS paper figure (Chen et al., 2026), generated with FLUX.1-dev
+  subject: a woman
+  source_prompt: A portrait of a young woman in her twenties with long wavy auburn brown hair, green eyes and full lips, wearing
+    a sage green top, holding her hair with her hands, in front of a plain muted green-gray background.
+  target_prompt: A portrait of a young woman in her twenties with long wavy auburn brown hair, green eyes and full lips, wearing
+    a sage green top, covering her mouth with her right hand, her left arm lowered, in front of a plain muted green-gray background.
+- name: woman_sunglasses
+  row: woman
+  label: 'add: sunglasses'
+  seed: 0
+  image: inputs/woman.png
+  source: SynPS paper figure (Chen et al., 2026), generated with FLUX.1-dev
+  subject: a woman
+  source_prompt: A portrait of a young woman in her twenties with long wavy auburn brown hair, green eyes and full lips, wearing
+    a sage green top, holding her hair with her hands, in front of a plain muted green-gray background.
+  target_prompt: A portrait of a young woman in her twenties with long wavy auburn brown hair, green eyes and full lips, wearing
+    a sage green top, putting on a pair of round dark sunglasses with both hands, in front of a plain muted green-gray background.
+- name: woman_flower_crown
+  row: woman
+  label: 'add: flower crown'
+  seed: 2
+  image: inputs/woman.png
+  source: SynPS paper figure (Chen et al., 2026), generated with FLUX.1-dev
+  subject: a woman
+  source_prompt: A portrait of a young woman in her twenties with long wavy auburn brown hair, green eyes and full lips, wearing
+    a sage green top, holding her hair with her hands, in front of a plain muted green-gray background.
+  target_prompt: A portrait of a young woman in her twenties with long wavy auburn brown hair, green eyes and full lips, wearing
+    a sage green top, holding her hair with her hands, wearing a crown of small white flowers on her head, in front of a plain
+    muted green-gray background.
+- name: woman_phone_call
+  row: woman
+  label: 'action: phone call'
+  seed: 2
+  image: inputs/woman.png
+  source: SynPS paper figure (Chen et al., 2026), generated with FLUX.1-dev
+  subject: a woman
+  source_prompt: A portrait of a young woman in her twenties with long wavy auburn brown hair, green eyes and full lips, wearing
+    a sage green top, holding her hair with her hands, in front of a plain muted green-gray background.
+  target_prompt: A portrait of a young woman in her twenties with long wavy auburn brown hair, green eyes and full lips, wearing
+    a sage green top, holding a smartphone to her right ear, her left arm lowered, in front of a plain muted green-gray background.
+- name: woman_smile
+  row: woman
+  label: 'expression: smile'
+  seed: 2
+  image: inputs/woman.png
+  source: SynPS paper figure (Chen et al., 2026), generated with FLUX.1-dev
+  subject: a woman
+  source_prompt: A portrait of a young woman in her twenties with long wavy auburn brown hair, green eyes and full lips, wearing
+    a sage green top, holding her hair with her hands, in front of a plain muted green-gray background.
+  target_prompt: A portrait of a young woman in her twenties with long wavy auburn brown hair, green eyes and full lips, wearing
+    a sage green top, holding her hair with her hands, smiling broadly with her teeth showing, in front of a plain muted green-gray
+    background.
+- name: woman_red_shirt
+  row: woman
+  label: 'color: red shirt'
+  seed: 0
+  image: inputs/woman.png
+  source: SynPS paper figure (Chen et al., 2026), generated with FLUX.1-dev
+  subject: a woman
+  source_prompt: A portrait of a young woman in her twenties with long wavy auburn brown hair, green eyes and full lips, wearing
+    a sage green top, holding her hair with her hands, in front of a plain muted green-gray background.
+  target_prompt: A portrait of a young woman in her twenties with long wavy auburn brown hair, green eyes and full lips, wearing
+    a bright red shirt, holding her hair with her hands, in front of a plain muted green-gray background.

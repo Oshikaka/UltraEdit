@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Results written by the scripts and notebooks
+outputs/
+
+# Lossless video clips, downloaded on demand from the Hugging Face dataset (ultraedit.video.fetch_clips)
+examples/video/clips/
+
+# Local environments, caches and a TRELLIS checkout made inside the repository
+.venv/
+venv/
+.cache/
+TRELLIS/

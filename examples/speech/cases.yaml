@@ -1,0 +1,40 @@
+# Speech edits with F5-TTS (paper Fig. 1, row "audio"; speech_faster and speech_delete_clause are shown on the
+# project page). The reference is another sentence of the same speaker (F5's in-context condition).
+# seed = the seed of the paper's example. Paths are relative to this file.
+- name: speech_tears_to_crumbs
+  task: swap
+  input_audio: polly.flac
+  source_text: Polly sat up very straight, and whisked off the tears quickly.
+  reference_audio: polly_ref.flac
+  reference_text: Frank sat up until a late hour reading the Sunday newspapers.
+  target_text: Polly sat up very straight, and whisked off the crumbs quickly.
+  seed: 0
+  source: LibriTTS-R test-clean 237_126133_000019_000000 (reference 237_134500_000001_000001)
+- name: speech_add_hot
+  task: add
+  input_audio: polly.flac
+  source_text: Polly sat up very straight, and whisked off the tears quickly.
+  reference_audio: polly_ref.flac
+  reference_text: Frank sat up until a late hour reading the Sunday newspapers.
+  target_text: Polly sat up very straight, and whisked off the hot tears quickly.
+  seed: 0
+  source: LibriTTS-R test-clean 237_126133_000019_000000 (reference 237_134500_000001_000001)
+- name: speech_faster
+  task: timing
+  input_audio: polly.flac
+  source_text: Polly sat up very straight, and whisked off the tears quickly.
+  reference_audio: polly_ref.flac
+  reference_text: Frank sat up until a late hour reading the Sunday newspapers.
+  target_text: Polly sat up very straight, and whisked off the tears quickly.
+  speed: 1.35
+  seed: 0
+  source: LibriTTS-R test-clean 237_126133_000019_000000 (reference 237_134500_000001_000001)
+- name: speech_delete_clause
+  task: delete
+  input_audio: paris.flac
+  source_text: The Paris plant, like that at the Crystal Palace, was a temporary exhibit.
+  reference_audio: paris_ref.flac
+  reference_text: Every department of mechanics was stimulated and benefited to an extraordinary degree.
+  target_text: The Paris plant was a temporary exhibit.
+  seed: 0
+  source: LibriTTS-R test-clean 2300_131720_000002_000001 (reference 2300_131720_000006_000001)

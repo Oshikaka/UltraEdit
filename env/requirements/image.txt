@@ -1,0 +1,21 @@
+# Image editing with FLUX.1-dev (ultraedit.image, ultraedit.apps, scripts/edit_image.py, scripts/move_subject.py).
+# Pinned versions (tested with Python 3.11 and torch 2.8.0). Install torch first from the platform's index, then
+# this file:
+#   AMD (ROCm 6.4):  pip install torch==2.8.0+rocm6.4 --index-url https://download.pytorch.org/whl/rocm6.4
+#   NVIDIA (CUDA):   pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cu128
+#   pip install -r env/requirements/image.txt
+# The same environment runs SD3 (ultraedit.sd3, scripts/edit_sd3.py) and notebooks 01-03; the move application also
+# uses CLIPSeg (CIDAS/clipseg-rd64-refined, from transformers).
+# Notebooks and tests: pip install -r env/requirements/notebook.txt
+diffusers==0.30.1
+transformers==4.46.3
+accelerate==1.1.1
+huggingface_hub==0.36.2
+hf_xet
+tokenizers==0.20.3
+safetensors==0.8.0
+sentencepiece==0.2.2
+protobuf
+numpy==2.4.6
+Pillow==12.3.0
+PyYAML==6.0.3

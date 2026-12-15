@@ -1,0 +1,95 @@
+# Chains of edits: round k edits the output of round k - 1 with source prompt prompts[k - 1] and target prompt prompts[k] (paper Supp. Fig. 'Moving, several subjects, and sequential edits', (e); Fig. 'Zero edits in a row': every prompt is the source prompt).
+- name: cow_in_meadow
+  labels: [stick out the tongue, daisy wreath, add an egret, chew grass]
+  image: images/cow_meadow.png
+  source: SPRITE / Open Images V7 4f25c5dd6bd91d1b
+  seed: 0
+  subject: a reddish-brown cow
+  instructions:
+  - Make the cow stick out its tongue.
+  - Put a wreath of white daisies on the cow's head.
+  - Add a white egret standing in the grass beside the cow.
+  - Make the cow chew a tuft of grass.
+  prompts:
+  - >-
+    A dark reddish-brown cow with a pink nose and a yellow ear tag, lying in the grass with its legs folded, in
+    a green meadow with small red wildflowers, blurred green bushes behind, overcast light.
+  - >-
+    A dark reddish-brown cow with a pink nose and a yellow ear tag, lying in the grass with its legs folded, its
+    mouth open and its pink tongue sticking out, in a green meadow with small red wildflowers, blurred green bushes
+    behind, overcast light.
+  - >-
+    A dark reddish-brown cow with a pink nose and a yellow ear tag, wearing a daisy wreath on its head, lying in
+    the grass with its legs folded, its mouth open and its pink tongue sticking out, in a green meadow with small
+    red wildflowers, blurred green bushes behind, overcast light.
+  - >-
+    A dark reddish-brown cow with a pink nose and a yellow ear tag, wearing a daisy wreath on its head, lying in
+    the grass with its legs folded, its mouth open and its pink tongue sticking out, in a green meadow with small
+    red wildflowers, a white egret standing beside it, blurred green bushes behind, overcast light.
+  - >-
+    A dark reddish-brown cow with a pink nose and a yellow ear tag, wearing a daisy wreath on its head, lying in
+    the grass with its legs folded, a tuft of green grass hanging from its mouth, in a green meadow with small red
+    wildflowers, a white egret standing beside it, blurred green bushes behind, overcast light.
+- name: panda_with_heart
+  labels: [stand up, blue scarf, sit down, add bamboo]
+  image: images/panda_heart.png
+  source: SPRITE / SynPS paper figure (generated with FLUX.1-dev)
+  seed: 0
+  subject: panda
+  instructions:
+  - Make the panda stand up.
+  - Put a small knitted blue scarf around the panda's neck.
+  - Make the panda sit down.
+  - Add a stalk of green bamboo on the leaves beside the panda.
+  prompts:
+  - >-
+    A fluffy baby panda bear with black ears, black eye patches and black legs is sitting on the ground covered
+    with orange autumn leaves, holding a glossy red heart to its chest, in a blurred golden autumn forest.
+  - >-
+    A fluffy baby panda bear with black ears, black eye patches and black legs is standing upright on its two hind
+    legs on the ground covered with orange autumn leaves, holding a glossy red heart to its chest, in a blurred
+    golden autumn forest.
+  - >-
+    A fluffy baby panda bear with black ears, black eye patches and black legs is standing upright on its two hind
+    legs on the ground covered with orange autumn leaves, holding a glossy red heart to its chest, wearing a small
+    knitted blue scarf around its neck, in a blurred golden autumn forest.
+  - >-
+    A fluffy baby panda bear with black ears, black eye patches and black legs is sitting on the ground covered
+    with orange autumn leaves, holding a glossy red heart to its chest, wearing a small knitted blue scarf around
+    its neck, in a blurred golden autumn forest.
+  - >-
+    A fluffy baby panda bear with black ears, black eye patches and black legs is sitting on the ground covered
+    with orange autumn leaves, holding a glossy red heart to its chest, wearing a small knitted blue scarf around
+    its neck, a stalk of green bamboo lying on the leaves beside it, in a blurred golden autumn forest.
+- name: polar_bear_zero_edits
+  labels: [zero edit, zero edit, zero edit, zero edit]
+  image: images/polar_bear.png
+  source: SPRITE / Open Images V7 a9a73b361b594a1c
+  seed: 0
+  subject: a polar bear
+  instructions:
+  - Keep the image unchanged.
+  - Keep the image unchanged.
+  - Keep the image unchanged.
+  - Keep the image unchanged.
+  prompts:
+  - >-
+    A polar bear with thick creamy white fur, a black nose and big paws with dark claws, sitting upright on its
+    rump with its front legs straight and its mouth closed, on bright white snow, with a flat pale blue-gray expanse
+    behind it, soft daylight.
+  - >-
+    A polar bear with thick creamy white fur, a black nose and big paws with dark claws, sitting upright on its
+    rump with its front legs straight and its mouth closed, on bright white snow, with a flat pale blue-gray expanse
+    behind it, soft daylight.
+  - >-
+    A polar bear with thick creamy white fur, a black nose and big paws with dark claws, sitting upright on its
+    rump with its front legs straight and its mouth closed, on bright white snow, with a flat pale blue-gray expanse
+    behind it, soft daylight.
+  - >-
+    A polar bear with thick creamy white fur, a black nose and big paws with dark claws, sitting upright on its
+    rump with its front legs straight and its mouth closed, on bright white snow, with a flat pale blue-gray expanse
+    behind it, soft daylight.
+  - >-
+    A polar bear with thick creamy white fur, a black nose and big paws with dark claws, sitting upright on its
+    rump with its front legs straight and its mouth closed, on bright white snow, with a flat pale blue-gray expanse
+    behind it, soft daylight.
