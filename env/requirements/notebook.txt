@@ -1,0 +1,8 @@
+# Jupyter for the notebooks (notebooks/), the same versions for every group. `bash env/install.sh` installs this
+# file after the group's own requirement file; by hand: pip install -r env/requirements/notebook.txt
+jupyterlab==4.7.0
+ipykernel==7.4.0
+nbclient==0.11.0
+nbconvert==7.18.0
+nbformat==5.11.1
+matplotlib==3.11.2

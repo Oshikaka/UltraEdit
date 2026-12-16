@@ -1,0 +1,11 @@
+# Quick-start example (the peacock of the paper's method figure).
+# Fields: name, image (relative to this file), source_prompt, target_prompt, subject (phrase of the
+# source prompt naming the edited subject), seed, label, source.
+- name: peacock_fan_tail
+  label: fanning its tail
+  seed: 0
+  image: inputs/peacock.png
+  source: SynPS paper figure (Chen et al., 2026), generated with FLUX.1-dev
+  subject: a peacock
+  source_prompt: A peacock dragging its long tail on green grass.
+  target_prompt: A peacock fanning its tail on green grass.

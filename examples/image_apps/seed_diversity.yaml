@@ -1,0 +1,22 @@
+# One edit, eight seeds (paper Fig. 'Seed diversity').
+- name: blue_jay_spread_wings
+  label: spread the wings wide
+  image: images/blue_jay.png
+  source: SPRITE / Open Images V7 224143693113df5d
+  seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  subject: a blue jay
+  source_prompt: >-
+    A blue jay with a blue crest, a black collar, a pale gray belly and blue wings barred with black and white perched
+    with its wings folded against its body on a bare gray branch in front of dark green leaves.
+  target_prompt: >-
+    A blue jay with a blue crest, a black collar, a pale gray belly and blue wings barred with black and white perched
+    with both wings spread wide open to its sides on a bare gray branch in front of dark green leaves.
+  instruction: Make the blue jay spread its wings wide.

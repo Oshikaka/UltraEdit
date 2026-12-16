@@ -1,0 +1,21 @@
+# 3D editing with TRELLIS-text-xlarge (ultraedit.threed, scripts/edit_3d.py, notebooks/06_3d.ipynb).
+# Pinned versions (tested with Python 3.11 and torch 2.8.0). Install torch + torchvision first from the platform's
+# index, then this file, then clone TRELLIS (no pip package; see threed.md):
+#   AMD (ROCm 6.4):  pip install torch==2.8.0+rocm6.4 torchvision==0.23.0+rocm6.4 --index-url https://download.pytorch.org/whl/rocm6.4
+#   NVIDIA (CUDA):   pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cu128
+#   pip install -r env/requirements/threed.txt
+# Notebook 06: pip install -r env/requirements/notebook.txt
+transformers==4.51.3
+huggingface_hub==0.36.2
+hf_xet
+tokenizers==0.21.4
+safetensors==0.8.0
+numpy==2.2.6
+easydict==1.13
+einops==0.8.2
+plyfile==1.1.5
+utils3d @ git+https://github.com/EasternJournalist/utils3d.git@9a4eb15e4021b67b12c460c7057d642626897ec8
+trimesh==5.2.0
+PyYAML
+tqdm
+Pillow

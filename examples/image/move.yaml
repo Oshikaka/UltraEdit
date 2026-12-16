@@ -1,0 +1,154 @@
+# Moving a subject (ultraedit.apps.move): the two move cells of the teaser's bear row and panel (c) of the
+# supplementary figure 'Moving, several subjects, and sequential edits'. Pixel coordinates on the 512 x 512
+# source: box = source subject box [x0, y0, x1, y1]; move_to = target point of the box center (of its
+# bottom center with point: bottom); scale about scale_anchor; flip mirrors about the box's center line;
+# shadow: also erase the subject's cast shadow. kind: move | move_pose | scale | flip (all fields: see
+# ultraedit/apps/move.py).
+- name: bear_move_left
+  row: teaser
+  label: 'move: to (1)'
+  seed: 0
+  image: inputs/bear.png
+  source: Open Images V7 835f500b4f18425a
+  subject: a black bear
+  source_prompt: A black bear with glossy black fur, a tan muzzle and round ears, walking toward the camera on all four legs,
+    on a green lawn dotted with small white clover flowers, with large gray boulders and dark evergreen trees behind it and
+    a brown wooden shingle wall at the right edge.
+  target_prompt: A black bear with glossy black fur, a tan muzzle and round ears, walking toward the camera on all four legs,
+    on a green lawn dotted with small white clover flowers, with large gray boulders and dark evergreen trees behind it and
+    a brown wooden shingle wall at the right edge.
+  box: [185.0, 181.0, 328.0, 414.0]
+  kind: move
+  move_to: [112, 298]
+  shadow: true
+  noun: bear
+- name: bear_move_right_stand
+  row: teaser
+  label: 'to (2) + action: standing'
+  seed: 1
+  image: inputs/bear.png
+  source: Open Images V7 835f500b4f18425a
+  subject: a black bear
+  source_prompt: A black bear with glossy black fur, a tan muzzle and round ears, walking toward the camera on all four legs,
+    on a green lawn dotted with small white clover flowers, with large gray boulders and dark evergreen trees behind it and
+    a brown wooden shingle wall at the right edge.
+  target_prompt: A black bear with glossy black fur, a tan muzzle and round ears, standing up on its hind legs facing the
+    camera, its front paws hanging in front of its chest, on a green lawn dotted with small white clover flowers, with large
+    gray boulders and dark evergreen trees behind it and a brown wooden shingle wall at the right edge.
+  box: [185.0, 181.0, 328.0, 414.0]
+  kind: move_pose
+  move_to: [392, 414]
+  point: bottom
+  noun: bear
+- name: woman_move_right
+  row: supp
+  label: 'move: to the dot'
+  seed: 0
+  image: inputs/woman_lavender.png
+  source: Open Images V7 7b38fa9061302a92
+  subject: a woman
+  source_prompt: A woman in her twenties with long black hair and white sunglasses pushed up on her head, wearing a long-sleeved
+    magenta cycling jersey and black cycling shorts, standing with her arms hanging at her sides in a field of purple lavender
+    with a dark pine tree, green hills and a clear blue sky behind her.
+  target_prompt: A woman in her twenties with long black hair and white sunglasses pushed up on her head, wearing a long-sleeved
+    magenta cycling jersey and black cycling shorts, standing with her arms hanging at her sides in a field of purple lavender
+    with a dark pine tree, green hills and a clear blue sky behind her.
+  box: [187.0, 83.0, 325.0, 459.0]
+  kind: move
+  move_to: [400, 271]
+  noun: woman
+- name: zebra_move_left
+  row: supp
+  label: 'move: to the dot'
+  seed: 0
+  image: inputs/zebra.png
+  source: Open Images V7 7efaf522a5d3238b
+  subject: a zebra
+  source_prompt: A zebra with bold black and white stripes and an upright mane standing with its head lowered to the grass
+    in green scrubland in warm low sunlight.
+  target_prompt: A zebra with bold black and white stripes and an upright mane standing with its head lowered to the grass
+    in green scrubland in warm low sunlight.
+  box: [153.0, 86.0, 364.0, 438.0]
+  kind: move
+  move_to: [128, 262]
+  noun: zebra
+- name: penguin_move_right
+  row: supp
+  label: 'move: to the dot'
+  seed: 0
+  image: inputs/penguin.png
+  source: Open Images V7 a9e4a8ab99442e99
+  subject: a black and white penguin
+  source_prompt: A black and white penguin with a black back, a white stripe curving from above its eye down its neck and
+    a black beak standing with its flippers held at its sides on a sunlit orange-brown rock under a hazy blue-gray sky.
+  target_prompt: A black and white penguin with a black back, a white stripe curving from above its eye down its neck and
+    a black beak standing with its flippers held at its sides on a sunlit orange-brown rock under a hazy blue-gray sky.
+  box: [139.0, 118.0, 372.0, 452.0]
+  kind: move
+  move_to: [384, 285]
+  shadow: true
+  noun: penguin
+- name: rose_move_up_left
+  row: supp
+  label: 'move: to the dot'
+  seed: 0
+  image: inputs/rose.png
+  source: Open Images V7 2f6bf27096d4e3f0
+  subject: a pale pink wild rose
+  source_prompt: A pale pink wild rose with five petals and orange-yellow stamens on a thin green stem, open almost flat,
+    its petals spread out wide, in front of dark green leaves in soft shade.
+  target_prompt: A pale pink wild rose with five petals and orange-yellow stamens on a thin green stem, open almost flat,
+    its petals spread out wide, in front of dark green leaves in soft shade.
+  box: [122.0, 141.0, 392.0, 346.0]
+  kind: move
+  move_to: [160, 176]
+  noun: rose
+- name: horse_flip
+  row: supp
+  label: 'flip: face left'
+  seed: 0
+  image: inputs/horse.png
+  source: Open Images V7 406512ee7efc2b43
+  subject: a chestnut horse
+  source_prompt: A chestnut horse with a reddish-brown mane and tail trotting forward with one front leg lifted high on green
+    grass in a paddock with a white wooden fence, a large tree and leafy bushes behind it, sunny day.
+  target_prompt: A chestnut horse with a reddish-brown mane and tail trotting forward with one front leg lifted high on green
+    grass in a paddock with a white wooden fence, a large tree and leafy bushes behind it, sunny day.
+  box: [99.0, 120.0, 410.0, 429.0]
+  kind: flip
+  flip: true
+  noun: horse
+- name: bear_scale_up
+  row: supp
+  label: 'scale: 1.5× larger'
+  seed: 0
+  image: inputs/bear.png
+  source: Open Images V7 835f500b4f18425a
+  subject: a black bear
+  source_prompt: A black bear with glossy black fur, a tan muzzle and round ears, walking toward the camera on all four legs,
+    on a green lawn dotted with small white clover flowers, with large gray boulders and dark evergreen trees behind it and
+    a brown wooden shingle wall at the right edge.
+  target_prompt: A black bear with glossy black fur, a tan muzzle and round ears, walking toward the camera on all four legs,
+    on a green lawn dotted with small white clover flowers, with large gray boulders and dark evergreen trees behind it and
+    a brown wooden shingle wall at the right edge.
+  box: [185.0, 181.0, 328.0, 414.0]
+  kind: scale
+  scale: 1.5
+  scale_anchor: bottom
+  noun: bear
+- name: baseball_player_scale_up
+  row: supp
+  label: 'scale: 1.3× larger'
+  seed: 0
+  image: inputs/baseball_player.png
+  source: Open Images V7 72fa86042a07bb1f
+  subject: a man
+  source_prompt: A man in his twenties in a baseball uniform with a dark green cap, a dark green jersey, light gray pants
+    and black cleats, standing with both arms hanging at his sides on a mowed green outfield, seen from the side.
+  target_prompt: A man in his twenties in a baseball uniform with a dark green cap, a dark green jersey, light gray pants
+    and black cleats, standing with both arms hanging at his sides on a mowed green outfield, seen from the side.
+  box: [204.0, 127.0, 309.0, 458.0]
+  kind: scale
+  scale: 1.3
+  scale_anchor: bottom
+  noun: man

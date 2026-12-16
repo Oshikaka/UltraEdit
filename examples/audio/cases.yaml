@@ -1,0 +1,47 @@
+# Sound edits with TangoFlux (paper Fig. 1, row "audio"; cat_to_dog is shown on the project page).
+# seed = the seed of the paper's example.
+# dog.flac was generated with TangoFlux:
+#   python scripts/edit_audio.py --generate "A dog barks three times in a quiet backyard" --seed 0 --out dog.wav
+# Paths are relative to this file.
+# (50 Euler steps, guidance 4.5, 10 s).
+- name: dog_to_cat
+  task: swap
+  input_audio: dog.flac
+  source_prompt: A dog barks in a quiet backyard
+  target_prompt: A cat meows in a quiet backyard
+  subject: dog
+  seed: 1
+  source: generated with TangoFlux (prompt "A dog barks three times in a quiet backyard", seed 0)
+- name: dog_add_birds
+  task: add
+  input_audio: dog.flac
+  source_prompt: A dog barks in a quiet backyard
+  target_prompt: A dog barks in a quiet backyard while birds chirp
+  subject: dog
+  seed: 0
+  source: generated with TangoFlux (prompt "A dog barks three times in a quiet backyard", seed 0)
+- name: knock_fewer
+  task: count
+  note: the output drops only the third group of knocks
+  input_audio: knock.flac
+  source_prompt: Someone knocks on a wooden door
+  target_prompt: Someone knocks on a wooden door once
+  subject: knocks
+  seed: 1
+  source: Wikimedia Commons "Knocking on wood or door.ogg", 0-6.2 s
+- name: knock_rapid
+  task: timing
+  input_audio: knock.flac
+  source_prompt: Someone knocks on a wooden door
+  target_prompt: Someone knocks rapidly on a wooden door many times
+  subject: knocks
+  seed: 0
+  source: Wikimedia Commons "Knocking on wood or door.ogg", 0-6.2 s
+- name: cat_to_dog
+  task: swap
+  input_audio: cat.flac
+  source_prompt: A cat meows three times
+  target_prompt: A dog barks three times
+  subject: cat
+  seed: 0
+  source: Wikimedia Commons "Meow of a pleading cat.oga", 0-9 s

@@ -1,0 +1,43 @@
+# Video evaluation (evaluation/video/): FiVE-Bench and NRVBench official evaluations, action success (Qwen3-VL-32B),
+# VEFX-Reward, Grounding DINO + SAM 2 tracking for the background PSNR, API judges, summary.
+# A separate environment from the video editor's (env/requirements/video.txt): Qwen3-VL and SAM 2 need a newer
+# transformers than the editor's 4.51.3. The outputs are generated in the video environment
+# (evaluation/video/run_ultraedit.py).
+# Pinned versions (tested with Python 3.11 and torch 2.8.0). Install torch first from the platform's index, then
+# this file:
+#   AMD (ROCm 6.4):  pip install torch==2.8.0+rocm6.4 torchvision==0.23.0+rocm6.4 --index-url https://download.pytorch.org/whl/rocm6.4
+#   NVIDIA (CUDA):   pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cu128
+#   pip install -r env/requirements/eval_video.txt
+#   pip install --no-deps pyiqa==0.1.16      (NIQE; its own requirements would replace transformers 4.57.1)
+# See env/requirements/eval_video.md for the official code clones, model downloads and the order of the installs.
+transformers==4.57.1
+tokenizers==0.22.2
+accelerate==1.10.1
+huggingface_hub==0.36.2
+hf_xet==1.8.0
+safetensors==0.8.0
+sentencepiece==0.2.2
+qwen-vl-utils==0.0.14
+decord==0.6.0
+av==18.1.0
+timm==1.0.30
+ftfy==6.3.1
+lpips==0.1.4
+torchmetrics==1.8.2
+omegaconf==2.4.0
+easydict==1.13
+einops==0.8.2
+# opencv: both distributions at the same version (pyiqa and other dependencies pull opencv-python)
+opencv-python==4.14.0.94
+opencv-python-headless==4.14.0.94
+numpy==2.2.6
+scipy==1.17.1
+scikit-image==0.26.0
+pandas==3.1.0
+Pillow==13.0.0
+PyYAML==6.0.3
+imageio==2.38.1
+imageio-ffmpeg==0.7.0
+requests==2.34.2
+# API judges (evaluation/video/api_judge.py): requests for OpenAI, the official SDK for Anthropic
+anthropic==2.21.0

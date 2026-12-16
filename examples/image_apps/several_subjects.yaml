@@ -1,0 +1,56 @@
+# Several subjects, the unchanged FLUX editor (paper Supp. Fig. 'Moving, several subjects, and sequential edits', (d)).
+- name: geese_spread_wings
+  label: 'both: spread the wings'
+  image: images/two_geese.png
+  source: Open Images V7 0810832fc9919151
+  seed: 3
+  subject: a goose
+  source_prompt: >-
+    A white domestic goose walking with its wings folded on the left and a white domestic goose walking with its
+    wings folded on the right, on sandy ground in front of a tan concrete wall in warm sunlight.
+  target_prompt: >-
+    A white domestic goose spreading its wings wide open on the left and a white domestic goose spreading its wings
+    wide open on the right, on sandy ground in front of a tan concrete wall in warm sunlight.
+  instruction: Make both geese spread their wings.
+- name: owls_spread_wings
+  label: 'both: spread the wings'
+  image: images/two_owls.png
+  source: Open Images V7 207bc38034796f5a
+  seed: 2
+  subject: two owls
+  source_prompt: >-
+    A pure white snowy owl sitting with its wings folded on the left and a white snowy owl with black speckles standing
+    with its wings folded on the right, on mossy rocks in front of a low wooden wall and green ferns.
+  target_prompt: >-
+    A pure white snowy owl spreading its wings wide open on the left and a white snowy owl with black speckles spreading
+    its wings wide open on the right, on mossy rocks in front of a low wooden wall and green ferns.
+  instruction: Make both owls spread their wings.
+- name: horses_white_and_rear
+  label: 'left: white; right: rear up'
+  image: images/two_horses.png
+  source: Open Images V7 1d2d1dd57527ab3d
+  seed: 1
+  subject: two horses
+  source_prompt: >-
+    A shaggy bay horse walking with its head level on the left and a shaggy bay horse with a white blaze walking
+    with its head level on the right, wading in shallow water with marsh grass and mudflats behind.
+  target_prompt: >-
+    A shaggy white horse walking with its head level on the left and a shaggy bay horse with a white blaze rearing
+    up on its hind legs with its front legs in the air on the right, wading in shallow water with marsh grass and
+    mudflats behind.
+  instruction: Turn the left horse white and make the right horse rear up.
+- name: deer_graze_and_look
+  label: 'left: graze; right: look at the camera'
+  image: images/two_deer.png
+  source: Open Images V7 5bf5bc493ef38b1f
+  seed: 0
+  subject: a deer
+  source_prompt: >-
+    A brown mule deer buck with velvet antlers standing on all four legs and looking to the side on the left and
+    a smaller brown mule deer with short antlers standing on all four legs and looking to the side on the right,
+    on bare brown soil in front of tall green grass and bushes.
+  target_prompt: >-
+    A brown mule deer buck with velvet antlers grazing with its head lowered to the ground on the left and a smaller
+    brown mule deer with short antlers standing on all four legs and looking straight at the camera on the right,
+    on bare brown soil in front of tall green grass and bushes.
+  instruction: Make the left deer graze and the right deer look at the camera.
