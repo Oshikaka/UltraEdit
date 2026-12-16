@@ -70,15 +70,15 @@ python evaluation/video/vefx_reward.py --benchmark ivebench --run runs/ivebench 
     --out results/ivebench_vefx.csv
 # background PSNR, all three
 python evaluation/video/background.py --benchmark $B --run runs/$B --out results/${B}_bg.csv
-# API judges (paid calls; keys from OPENAI_API_KEY / ANTHROPIC_API_KEY)
+# API judges (paid calls; keys from OPENAI_API_KEY / ANTHROPIC_API_KEY; OPUS_MODEL = your provider's model id of Opus 5)
 python evaluation/video/api_judge.py judge --benchmark $B --run runs/$B --provider openai --model gpt-5.5 --out results/judge
-python evaluation/video/api_judge.py judge --benchmark $B --run runs/$B --provider anthropic --model claude-opus-5 \
+python evaluation/video/api_judge.py judge --benchmark $B --run runs/$B --provider anthropic --model "$OPUS_MODEL" \
     --out results/judge
 # the table
 python evaluation/video/summarize.py --five-official results/five_official.csv --nrv-official results/nrv_official.csv \
     --background results/five_bg.csv results/nrvbench_bg.csv results/ivebench_bg.csv \
     --action-success results/ivebench_as.csv --vefx results/ivebench_vefx.csv \
-    --judges results/judge/openai__gpt-5.5.jsonl results/judge/anthropic__claude-opus-5.jsonl --out results/video_table.md
+    --judges results/judge/openai__gpt-5.5.jsonl results/judge/anthropic__${OPUS_MODEL}.jsonl --out results/video_table.md
 ```
 
 Every metric script takes `--only ID ...` and `--shard i --num-shards n` (except the API judge, which runs one process

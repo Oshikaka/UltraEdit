@@ -5,7 +5,7 @@
         --five-official results/five_official.csv --nrv-official results/nrv_official.csv \
         --background results/five_bg.csv results/nrvbench_bg.csv results/ivebench_bg.csv \
         --action-success results/ivebench_as.csv --vefx results/ivebench_vefx.csv \
-        --judges results/judge/openai__gpt-5.5.jsonl results/judge/anthropic__claude-opus-5.jsonl \
+        --judges results/judge/openai__gpt-5.5.jsonl results/judge/anthropic__${OPUS_MODEL}.jsonl \
         --out results/video_table.md
 
 Columns (every input is optional; missing ones are left out):

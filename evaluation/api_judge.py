@@ -1,11 +1,11 @@
 #!/usr/bin/env python
 """Judge edited images with an API model (the paper's GPT-5.5 and Opus 5 columns).
 
-    export OPENAI_API_KEY=...        # or ANTHROPIC_API_KEY=...
+    export OPENAI_API_KEY=...        # or ANTHROPIC_API_KEY=...; OPUS_MODEL = the provider's model id of Opus 5
     python evaluation/api_judge.py --benchmark sprite --run runs/sprite --provider openai --model gpt-5.5
-    python evaluation/api_judge.py --benchmark sprite --run runs/sprite --provider anthropic --model claude-opus-5
+    python evaluation/api_judge.py --benchmark sprite --run runs/sprite --provider anthropic --model "$OPUS_MODEL"
     python evaluation/api_judge.py --benchmark pie --data PIE-Bench_v1 --run runs/pie --provider anthropic \
-        --model claude-opus-5
+        --model "$OPUS_MODEL"
     python evaluation/api_judge.py ... --dry-run      # print the first request, no API call
 
 One call per output, at the provider's default settings. The judge sees the source image and the output (both PNG;

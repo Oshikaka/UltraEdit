@@ -50,9 +50,9 @@ python evaluation/qwen_judge.py --benchmark pie --data PIE-Bench_v1 --run runs/p
 python evaluation/background.py --benchmark sprite --run runs/sprite
 python evaluation/background.py --benchmark pie --data PIE-Bench_v1 --run runs/pie
 
-# 4. optional: API judges (paid; OPENAI_API_KEY / ANTHROPIC_API_KEY)
+# 4. optional: API judges (paid; OPENAI_API_KEY / ANTHROPIC_API_KEY; OPUS_MODEL = your provider's model id of Opus 5)
 python evaluation/api_judge.py --benchmark sprite --run runs/sprite --provider openai --model gpt-5.5
-python evaluation/api_judge.py --benchmark sprite --run runs/sprite --provider anthropic --model claude-opus-5
+python evaluation/api_judge.py --benchmark sprite --run runs/sprite --provider anthropic --model "$OPUS_MODEL"
 
 # 5. numbers
 python evaluation/summarize.py --benchmark sprite --run runs/sprite

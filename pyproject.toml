@@ -7,6 +7,7 @@ name = "ultraedit"
 version = "1.0.0"
 description = "UltraEdit: text-guided editing with adaptive coupling (images, video, sound, speech, 3D)"
 readme = "README.md"
+license = { file = "LICENSE" }
 requires-python = ">=3.11"
 # torch is installed first from the platform's wheel index (ROCm or CUDA); see env/README.md
 dependencies = ["torch>=2.8", "numpy", "Pillow", "PyYAML", "huggingface_hub", "safetensors"]

@@ -198,3 +198,7 @@ adaptive rotary weight, and [diffusers](https://github.com/huggingface/diffusers
 [Stable Diffusion 3 Medium](https://huggingface.co/stabilityai/stable-diffusion-3-medium-diffusers),
 [Wan2.1](https://github.com/Wan-Video/Wan2.1), [TangoFlux](https://github.com/declare-lab/TangoFlux),
 [F5-TTS](https://github.com/SWivid/F5-TTS) and [TRELLIS](https://github.com/microsoft/TRELLIS).
+
+## License
+
+The code is released under the [MIT License](LICENSE).

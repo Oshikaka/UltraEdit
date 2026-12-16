@@ -2,11 +2,11 @@
 """Edit success judged by GPT-5.5 (OpenAI API) or Opus 5 (Anthropic API), from 8 frames of the source and of the
 output.
 
-    export OPENAI_API_KEY=...        # or ANTHROPIC_API_KEY=...
+    export OPENAI_API_KEY=...        # or ANTHROPIC_API_KEY=...; OPUS_MODEL = the provider's model id of Opus 5
     python evaluation/video/api_judge.py judge --benchmark five --run runs/five --provider openai --model gpt-5.5 \
         --out results/judge
     python evaluation/video/api_judge.py judge --benchmark ivebench --run runs/ivebench --provider anthropic \
-        --model claude-opus-5 --out results/judge
+        --model "$OPUS_MODEL" --out results/judge
     python evaluation/video/api_judge.py judge ... --dry-run          # print the first request, no API call
     # the paper's stored judgments (Hugging Face dataset Oshikaka/ultraedit-api-judge, gated with manual approval;
     # results/<judge>/videos.jsonl)
@@ -24,7 +24,7 @@ same file, so a rerun output is judged again. One process per result file: --wor
 (--num-shards > 1 is refused, so that two processes never append to the same file). The edit success rate of a benchmark is the mean of edit_success
 over its edits (IVEBench: per edit, the mean over the three runs first): see summarize.py.
 API keys come only from the environment: OPENAI_API_KEY (and OPENAI_BASE_URL for an OpenAI-compatible endpoint),
-ANTHROPIC_API_KEY (or AWS credentials with --bedrock-region, for Amazon Bedrock; model id anthropic.claude-opus-5).
+ANTHROPIC_API_KEY (or AWS credentials with --bedrock-region, for Amazon Bedrock with the Bedrock model id).
 """
 import argparse
 import base64
@@ -351,7 +351,7 @@ def main(argv=None):
     j.add_argument("--openai-base-url", "--openai_base_url", "--openai-base", dest="openai_base_url", default=None,
                    help="OpenAI-compatible endpoint (default: $OPENAI_BASE_URL, else https://api.openai.com/v1)")
     j.add_argument("--bedrock-region", "--bedrock_region", dest="bedrock_region", default=None,
-                   help="--provider anthropic on Amazon Bedrock (AWS credentials; --model anthropic.claude-opus-5)")
+                   help="--provider anthropic on Amazon Bedrock (AWS credentials; --model takes the Bedrock model id)")
     j.add_argument("--workers", type=int, default=8)
     j.add_argument("--tries", type=int, default=6)
     j.add_argument("--dry-run", "--dry_run", dest="dry_run", action="store_true")
