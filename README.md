@@ -29,21 +29,6 @@ source and target copies start from pure noise and follow an SDE reference path 
 it, editing starts later with fresh reference noise and Euler updates. One single-trajectory update edits images, video,
 sound, speech and 3D.
 
-## 🔥 News
-
-- **[2026-12]** Code, notebooks with the paper's examples, and evaluation on SPRITE, PIE-Bench, FiVE-Bench, NRVBench and
-  IVEBench are released.
-- **[2026-11]** The paper is on [arXiv](https://arxiv.org/abs/2611.35262).
-
-## ✨ Highlights
-
-- **Structural edits without inversion or training.** Pose, shape, motion and object count change while identity and
-  surroundings stay: **78.0%** edit success on SPRITE, our benchmark of 491 mostly structural edits (FlowEdit: 50.1%).
-- **One trajectory, 38 transformer calls** per image edit on FLUX.1-dev; a zero edit returns the source exactly.
-- **Video**: **53.05%** accuracy on FiVE-Bench with Wan2.1.
-- **Beyond images**: the same update rule edits sound (TangoFlux), speech (F5-TTS) and 3D assets (TRELLIS), and runs on
-  Stable Diffusion 3.
-
 ## 🎬 Video
 
 <p align="center">
