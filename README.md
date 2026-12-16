@@ -3,33 +3,6 @@
 # UltraEdit: Text-Guided Editing with Adaptive Coupling
 
 <p>
-  <a href="https://oshikaka.github.io/"><b>Xinru Jiang</b></a><sup>1</sup> &nbsp;·&nbsp;
-  <b>Armand Comas</b><sup>2</sup> &nbsp;·&nbsp;
-  <b>Lei Lu</b><sup>3</sup> &nbsp;·&nbsp;
-  <b>Yizhou Zhao</b><sup>4</sup> &nbsp;·&nbsp;
-  <b>Xi Xiao</b><sup>5</sup>
-  <br>
-  <b>Chenrui Ma</b><sup>6</sup> &nbsp;·&nbsp;
-  <b>Xiaomeng Yang</b><sup>1</sup> &nbsp;·&nbsp;
-  <b>Xiao Wang</b><sup>7</sup> &nbsp;·&nbsp;
-  <b>Octavia Camps</b><sup>1</sup> &nbsp;·&nbsp;
-  <a href="https://lin-zhao-resolve.github.io/"><b>Lin Zhao</b></a><sup>1,†</sup>
-</p>
-
-<p>
-  <sup>1</sup>Northeastern University &nbsp;
-  <sup>2</sup>Google &nbsp;
-  <sup>3</sup>Amazon &nbsp;
-  <sup>4</sup>Carnegie Mellon University
-  <br>
-  <sup>5</sup>University of Alabama at Birmingham &nbsp;
-  <sup>6</sup>University of Virginia &nbsp;
-  <sup>7</sup>Oak Ridge National Laboratory
-  <br>
-  <sup>†</sup>Corresponding author
-</p>
-
-<p>
   <a href="https://arxiv.org/abs/2611.35262"><img src="https://img.shields.io/badge/arXiv-2611.35262-b31b1b?logo=arxiv&logoColor=white" alt="arXiv"></a>
   <a href="https://oshikaka.github.io/UltraEdit/"><img src="https://img.shields.io/badge/Project-Page-4f4ac2?logo=googlechrome&logoColor=white" alt="Project page"></a>
   <a href="https://oshikaka.github.io/UltraEdit/#video"><img src="https://img.shields.io/badge/Video-3%20min-ff6fae?logo=youtube&logoColor=white" alt="Video"></a>
