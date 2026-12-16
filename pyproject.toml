@@ -11,11 +11,12 @@ requires-python = ">=3.11"
 # torch is installed first from the platform's wheel index (ROCm or CUDA); see env/README.md
 dependencies = ["torch>=2.8", "numpy", "Pillow", "PyYAML", "huggingface_hub", "safetensors"]
 
-# One extra per environment, pinned to the tested versions (the same pins as env/requirements/*.txt; notebook and
-# test = env/requirements/notebook.txt).
+# One extra per environment, pinned to the tested versions (the same pins as env/requirements/*.txt; notebook =
+# env/requirements/notebook.txt; eval / eval-video = eval.txt / eval_video.txt, for evaluation/ and evaluation/video/).
 # image, video and audio pin different diffusers versions: install them into separate environments.
 # speech: also run `pip install --no-deps f5-tts==1.1.22` (see env/requirements/speech.md).
 # threed: also clone TRELLIS at the pinned commit (see env/requirements/threed.md).
+# eval-video: also run `pip install --no-deps pyiqa==0.1.16` (it declares transformers >= 5; NIQE does not use it).
 [project.optional-dependencies]
 image = [
     "diffusers==0.30.1",
@@ -126,6 +127,51 @@ notebook = [
     "nbconvert==7.18.0",
     "nbformat==5.11.1",
     "matplotlib==3.11.2",
+]
+eval = [
+    "transformers==4.57.1",
+    "accelerate==1.10.1",
+    "qwen-vl-utils==0.0.14",
+    "huggingface_hub==0.36.2",
+    "hf_xet==1.6.0",
+    "tokenizers==0.22.2",
+    "safetensors==0.8.0",
+    "numpy==2.4.6",
+    "Pillow==12.3.0",
+    "PyYAML==6.0.3",
+    "requests==2.34.2",
+    "anthropic==2.21.0",
+]
+eval-video = [
+    "transformers==4.57.1",
+    "tokenizers==0.22.2",
+    "accelerate==1.10.1",
+    "huggingface_hub==0.36.2",
+    "hf_xet==1.8.0",
+    "safetensors==0.8.0",
+    "sentencepiece==0.2.2",
+    "qwen-vl-utils==0.0.14",
+    "decord==0.6.0",
+    "av==18.1.0",
+    "timm==1.0.30",
+    "ftfy==6.3.1",
+    "lpips==0.1.4",
+    "torchmetrics==1.8.2",
+    "omegaconf==2.4.0",
+    "easydict==1.13",
+    "einops==0.8.2",
+    "opencv-python==4.14.0.94",
+    "opencv-python-headless==4.14.0.94",
+    "numpy==2.2.6",
+    "scipy==1.17.1",
+    "scikit-image==0.26.0",
+    "pandas==3.1.0",
+    "Pillow==13.0.0",
+    "PyYAML==6.0.3",
+    "imageio==2.38.1",
+    "imageio-ffmpeg==0.7.0",
+    "requests==2.34.2",
+    "anthropic==2.21.0",
 ]
 
 [project.urls]

@@ -3,9 +3,11 @@
     python env/download_models.py --list                 # what each group needs, with sizes
     python env/download_models.py image                  # FLUX.1-dev + CLIPSeg (notebooks 01, 02)
     python env/download_models.py image sd3              # + Stable Diffusion 3 Medium (notebook 03)
-    python env/download_models.py image sd3 video audio 3d
+    python env/download_models.py image sd3 video audio 3d     # = all (the editors)
+    python env/download_models.py eval                   # judges / metrics of evaluation/ (SPRITE, PIE-Bench)
+    python env/download_models.py eval-video [eval-video-72b]   # judges / metrics of evaluation/video/
 
-The editors download the same files on first use; this script is for machines whose GPU nodes have no internet:
+The code downloads the same files on first use; this script is for machines whose GPU nodes have no internet:
 run it once on a node with internet (same HF_HOME), then set HF_HUB_OFFLINE=1 on the GPU nodes.
 Gated repositories: accept the terms on the model page, then `huggingface-cli login` (or set HF_TOKEN).
 """
@@ -52,14 +54,46 @@ MODELS = {
         ("openai/clip-vit-large-patch14", "model", ["*.json", "*.txt", "model.safetensors"], 1.7, "text encoder"),
     ],
 }
+QWEN = ["*.json", "*.safetensors", "*.txt", "*.jinja"]   # config, weights, tokenizer, chat template
+MODELS.update({
+    "eval": [
+        ("Qwen/Qwen2.5-VL-7B-Instruct", "model", QWEN, 16.6, "judge (qwen_judge.py --model 7b)"),
+        ("Qwen/Qwen2.5-VL-32B-Instruct", "model", QWEN, 68.3, "judge (qwen_judge.py --model 32b), 2 x 64 GB GPUs"),
+        ("CIDAS/clipseg-rd64-refined", "model", ["*.json", "*.txt", "model.safetensors"], 0.6,
+         "subject mask of background.py"),
+        ("Oshikaka/SPRITE", "dataset", ["edits.jsonl", "images.jsonl", "README.md", "images/*"], 0.1,
+         "the SPRITE benchmark; gated, automatic approval"),
+    ],
+    "eval-video": [
+        ("Qwen/Qwen2.5-VL-7B-Instruct", "model", QWEN, 16.6, "FiVE-Acc; NRVBench judge"),
+        ("Qwen/Qwen2.5-VL-32B-Instruct", "model", QWEN, 68.3, "NRVBench judge, 2 x 64 GB GPUs"),
+        ("Qwen/Qwen3-VL-32B-Instruct", "model", QWEN, 66.7, "action success (IVEBench), 2 x 64 GB GPUs"),
+        ("viskoplatform/VEFX-Reward-32B", "model", QWEN, 66.7, "instruction following (IVEBench), 2 x 64 GB GPUs"),
+        ("IDEA-Research/grounding-dino-base", "model", ["*.json", "*.txt", "model.safetensors"], 0.9,
+         "subject tracking for background PSNR"),
+        ("facebook/sam2.1-hiera-large", "model", ["*.json", "model.safetensors"], 0.9,
+         "subject tracking for background PSNR"),
+        ("openai/clip-vit-large-patch14", "model", ["*.json", "*.txt", "model.safetensors"], 1.7,
+         "CLIP scores of the official evaluations"),
+    ],
+    "eval-video-72b": [
+        ("Qwen/Qwen2.5-VL-72B-Instruct", "model", QWEN, 146.8, "NRVBench's largest judge, 4 x 64 GB GPUs"),
+    ],
+})
+EDITING = ["image", "sd3", "video", "audio", "3d"]
 IGNORE = {"stabilityai/stable-diffusion-3-medium-diffusers": ["*.fp16*"]}   # diffusers loads the non-variant files
-ALIASES = {"threed": "3d", "sound": "audio", "speech": "audio"}
+ALIASES = {"threed": "3d", "sound": "audio", "speech": "audio", "eval_video": "eval-video",
+           "eval_video_72b": "eval-video-72b"}
 
 
 def entries(groups):
+    """(group, entry) of each repository once (eval and eval-video share the Qwen2.5-VL judges)."""
+    seen = set()
     for g in groups:
         for e in MODELS[g]:
-            yield g, e
+            if e[0] not in seen:
+                seen.add(e[0])
+                yield g, e
 
 
 def show(groups, online):
@@ -80,19 +114,20 @@ def show(groups, online):
             except Exception as e:  # gated repo without access, no internet, ...
                 size += f" (could not list: {type(e).__name__})"
         total += gb
-        print(f"  {g:6s} {kind:8s} {repo:50s} {size:24s} {note}")
+        print(f"  {g:14s} {kind:8s} {repo:48s} {size:24s} {note}")
     print(f"  total ~{total:.1f} GB")
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("groups", nargs="*", help="image | sd3 | video | audio | 3d | all (default: all)")
+    ap.add_argument("groups", nargs="*", help="image | sd3 | video | audio | 3d | all (= these five, the default) | "
+                    "eval | eval-video | eval-video-72b")
     ap.add_argument("--list", action="store_true", help="only print what would be downloaded")
     ap.add_argument("--online-sizes", action="store_true", help="with --list: query the exact sizes from the Hub")
     args = ap.parse_args()
     groups = [ALIASES.get(g, g) for g in (args.groups or ["all"])]
     if "all" in groups:
-        groups = list(MODELS)
+        groups = [g for g in groups if g != "all"] + EDITING
     bad = [g for g in groups if g not in MODELS]
     if bad:
         sys.exit(f"unknown group(s) {bad}; choose from {list(MODELS)} or all")

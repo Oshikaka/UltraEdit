@@ -1,8 +1,7 @@
 # Sound and speech environment
 
 `bash env/install.sh audio` installs both into one environment (`ultraedit-audio`): torch and torchaudio, then
-`speech.txt` and `audio.txt`, f5-tts with `--no-deps` (see speech.md), and `notebook.txt` for the notebook and the
-tests.
+`speech.txt` and `audio.txt`, f5-tts with `--no-deps` (see speech.md), and `notebook.txt` for the notebook.
 
 By hand, in an environment with torch 2.8.0 + torchaudio 2.8.0 (the commands are in the headers of the .txt files):
 

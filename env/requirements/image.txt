@@ -6,7 +6,7 @@
 #   pip install -r env/requirements/image.txt
 # The same environment runs SD3 (ultraedit.sd3, scripts/edit_sd3.py) and notebooks 01-03; the move application also
 # uses CLIPSeg (CIDAS/clipseg-rd64-refined, from transformers).
-# Notebooks and tests: pip install -r env/requirements/notebook.txt
+# Notebooks: pip install -r env/requirements/notebook.txt
 diffusers==0.30.1
 transformers==4.46.3
 accelerate==1.1.1

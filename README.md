@@ -138,6 +138,28 @@ in the docstrings of their packages and scripts.
 | `TRELLIS_ROOT` | 3D | TRELLIS checkout (set by `env/install.sh 3d`) |
 | `HF_TOKEN` | all | Hugging Face token for the gated models and the video clips (or `huggingface-cli login`) |
 
+## Evaluation
+
+`evaluation/` runs UltraEdit on the benchmarks of the paper and computes the columns of its comparison tables.
+
+* **Images** ([evaluation/README.md](evaluation/README.md)): SPRITE (491 edits, loaded from the Hugging Face dataset
+  [Oshikaka/SPRITE](https://huggingface.co/datasets/Oshikaka/SPRITE)) and PIE-Bench (700 edits, from its original
+  release folder). Edit success judged by Qwen2.5-VL-7B / -32B, composite success, identity and background PSNR on
+  successful edits; optional GPT-5.5 / Opus 5 judges with your own API keys.
+* **Video** ([evaluation/video/README.md](evaluation/video/README.md)): FiVE-Bench (419 edits), NRVBench (180) and the
+  IVEBench motion subset (59 edits, three seeds). The benchmarks' official accuracies, action success, instruction
+  following, background PSNR with tracked subject masks, and the optional API judges.
+
+```bash
+python evaluation/run_ultraedit.py --benchmark sprite --out runs/sprite          # image environment
+python evaluation/qwen_judge.py --benchmark sprite --run runs/sprite --model 7b  # evaluation environment; also --model 32b
+python evaluation/background.py --benchmark sprite --run runs/sprite
+python evaluation/summarize.py --benchmark sprite --run runs/sprite
+```
+
+Editing runs in the image or video environment; the judges and metrics run in the evaluation environments described
+in [env/README.md](env/README.md). The 32B judges need two 64 GB GPUs and the 72B judge four.
+
 ## Repository layout
 
 ```
@@ -152,6 +174,7 @@ ultraedit/
 scripts/        command-line entry points
 examples/       inputs and case files of the paper's examples
 notebooks/      the paper's qualitative results, one notebook per topic
+evaluation/     benchmark evaluation: SPRITE and PIE-Bench; video/: FiVE-Bench, NRVBench, IVEBench motion
 env/            environment setup for ROCm and CUDA
 docs/           project page
 ```

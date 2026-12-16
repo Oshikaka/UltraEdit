@@ -30,18 +30,32 @@ MI355X (the automatic choice of the ROCm 7.1 wheels needs the GPU to be visible)
 | `video` | `ultraedit-video` | 04; `edit_video.py` | `video.txt` | torch, torchvision |
 | `audio` | `ultraedit-audio` | 05 (sound and speech); `edit_audio.py`, `edit_speech.py` | `speech.txt`, `audio.txt`, then `f5-tts==1.1.22 --no-deps` | torch, torchaudio |
 | `3d` | `ultraedit-3d` | 06; `edit_3d.py` | `threed.txt`, plus a TRELLIS clone at the pinned commit | torch, torchvision |
+| `eval` | `ultraedit-eval` | `evaluation/` judges, background PSNR, summaries (SPRITE, PIE-Bench) | `eval.txt` | torch, torchvision |
+| `eval-video` | `ultraedit-eval-video` | `evaluation/video/` metrics (FiVE-Bench, NRVBench, IVEBench) | `eval_video.txt` | torch, torchvision |
 
 The `.md` files next to the requirement files explain the special steps (`speech.md`: why f5-tts is installed without
-its dependencies; `threed.md`: TRELLIS without its compiled extensions; `video.md`, `audio.md`: weights, determinism).
+its dependencies; `threed.md`: TRELLIS without its compiled extensions; `video.md`, `audio.md`: weights, determinism;
+`eval_video.md`: the benchmarks' own evaluation code).
+
+## Evaluation
+
+The evaluation scripts score edits; they do not edit. `evaluation/run_ultraedit.py` and
+`evaluation/video/run_ultraedit.py` make the edits in the `image` and `video` environments, and the judges and
+metrics run in `eval` (images: [evaluation/README.md](../evaluation/README.md)) and `eval-video` (videos:
+[evaluation/video/README.md](../evaluation/video/README.md)). These are two environments because `eval.txt` and
+`eval_video.txt` pin different numpy and Pillow versions. Both use transformers 4.57.1, which is too new for the
+editors. The evaluation groups skip Jupyter. GPU memory: the Qwen2.5-VL-7B judge, the tracker and FiVE-Bench's
+metrics fit on one 64 GB GPU. Qwen2.5-VL-32B, Qwen3-VL-32B and VEFX-Reward-32B need two 64 GB GPUs, and
+Qwen2.5-VL-72B needs four; the scripts spread a judge over all visible GPUs.
 
 ## Platforms
 
 | GPU | Option | torch | Status |
 |---|---|---|---|
-| AMD MI250X, MI210 (gfx90a) | `--platform rocm --rocm 6.4` (default on AMD) | 2.8.0+rocm6.4 | **Tested**: install and editing (all four groups) |
+| AMD MI250X, MI210 (gfx90a) | `--platform rocm --rocm 6.4` (default on AMD) | 2.8.0+rocm6.4 | **Tested**: install and editing (all four groups), evaluation scripts |
 | AMD MI300X (gfx942) | `--rocm 6.4` or `--rocm 7.1` | 2.8.0+rocm6.4 / 2.10.0+rocm7.1 | Not tested |
 | AMD MI350X / MI355X (gfx950) | `--rocm 7.1` (chosen automatically when a gfx950 GPU is found) | 2.10.0+rocm7.1 | Environments install and import; editing not tested |
-| NVIDIA | `--platform cuda --cuda 12.8` (default) or `--cuda 12.6` | 2.8.0 (cu128 / cu126) | Environments install and import, CPU tests pass; editing not tested on NVIDIA GPUs |
+| NVIDIA | `--platform cuda --cuda 12.8` (default) or `--cuda 12.6` | 2.8.0 (cu128 / cu126) | Environments install and import; editing not tested on NVIDIA GPUs |
 
 All other package versions are the same on every platform. The torch ROCm wheels bundle the ROCm libraries; only the
 amdgpu driver has to be installed. With an older NVIDIA driver, try `--cuda 12.6`.
@@ -49,11 +63,12 @@ amdgpu driver has to be installed. With an older NVIDIA driver, try `--cuda 12.6
 ## install.sh options
 
 ```
-bash env/install.sh <image|video|audio|3d> [options]
+bash env/install.sh <image|video|audio|3d|eval|eval-video> [options]
   --platform rocm|cuda     default: detected
   --rocm 6.4|7.1           AMD wheels (default 6.4; 7.1 on gfx950)
   --cuda 12.8|12.6         NVIDIA wheels (default 12.8)
-  --name NAME              env name (default: ultraedit, ultraedit-video, ultraedit-audio, ultraedit-3d)
+  --name NAME              env name (default: ultraedit, ultraedit-video, ultraedit-audio, ultraedit-3d,
+                           ultraedit-eval, ultraedit-eval-video)
   --prefix DIR             create the env at a path instead (e.g. on a large project filesystem)
   --current                install into the active environment (conda or venv) instead of creating one
   --python VERSION         default 3.11 (the tested version)
@@ -82,8 +97,11 @@ For video add `torchvision==0.23.0` to the torch line and use `video.txt`; for s
 `torchaudio==2.8.0`, use `speech.txt` and `audio.txt`, then `pip install --no-deps f5-tts==1.1.22`; for 3D add
 `torchvision==0.23.0`, use `threed.txt` and follow `threed.md` for TRELLIS (`install.sh 3d` clones it and sets
 `TRELLIS_ROOT` for you). The same pins are available as extras of
-the package: `pip install -e ".[image]"`, `".[video]"`, `".[audio,speech]"`, `".[threed]"`, plus `".[notebook,test]"`
-(one modality extra per environment).
+the package: `pip install -e ".[image]"`, `".[video]"`, `".[audio,speech]"`, `".[threed]"`, `".[eval]"`,
+`".[eval-video]"`, plus `".[notebook]"` (one of these extras per environment). The evaluation groups need torchvision
+next to torch. After `eval_video.txt`, `eval-video` also needs `pip install --no-deps pyiqa==0.1.16` (NIQE). pyiqa
+declares transformers >= 5, while the judges need the pinned 4.57.1; `install.sh eval-video` handles this, and
+`eval_video.md` has the details.
 
 ## Model weights
 
@@ -104,11 +122,23 @@ Weights come from the Hugging Face Hub and are cached in `HF_HOME` (default `~/.
 | 3d | `microsoft/TRELLIS-text-xlarge` | 4.1 GB | the two flow models |
 | 3d | `microsoft/TRELLIS-image-large` | 0.5 GB | three decoders only |
 | 3d | `openai/clip-vit-large-patch14` | 1.7 GB | text encoder |
+| eval | `Qwen/Qwen2.5-VL-7B-Instruct` | 16.6 GB | judge |
+| eval | `Qwen/Qwen2.5-VL-32B-Instruct` | 68.3 GB | judge |
+| eval | `CIDAS/clipseg-rd64-refined`; dataset `Oshikaka/SPRITE` | 0.6 GB; 0.08 GB | background mask; the SPRITE benchmark (gated with automatic approval) |
+| eval-video | the two Qwen2.5-VL judges above | | FiVE-Acc, NRVBench judges |
+| eval-video | `Qwen/Qwen3-VL-32B-Instruct` | 66.7 GB | action success (IVEBench) |
+| eval-video | `viskoplatform/VEFX-Reward-32B` | 66.7 GB | instruction following (IVEBench) |
+| eval-video | `IDEA-Research/grounding-dino-base`, `facebook/sam2.1-hiera-large` | 0.9 GB + 0.9 GB | subject tracking for the background PSNR |
+| eval-video | `openai/clip-vit-large-patch14` | 1.7 GB | CLIP scores |
+| eval-video-72b | `Qwen/Qwen2.5-VL-72B-Instruct` | 146.8 GB | NRVBench's largest judge |
 
 For the gated repositories, accept the terms on the Hub page once, then log in with `huggingface-cli login` (or set
 `HF_TOKEN`). `python env/download_models.py [image] [sd3] [video] [audio] [3d]` downloads exactly the files the
 editors load (`--list` prints the table; `--list --online-sizes` asks the Hub for exact sizes). The group `image`
-does not include SD3: notebook 03 and `scripts/edit_sd3.py` also need `sd3`.
+does not include SD3: notebook 03 and `scripts/edit_sd3.py` also need `sd3`. The evaluation weights are not part of
+`all`: `python env/download_models.py eval` (about 86 GB) or `eval-video [eval-video-72b]` (about 222 GB, plus
+147 GB for the 72B judge). The video benchmarks themselves, their evaluation code and the torch.hub models (DINO,
+CoTracker3) are fetched as described in `evaluation/video/README.md`.
 
 ## Checking an installation
 

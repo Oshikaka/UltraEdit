@@ -7,6 +7,7 @@
 #   bash env/install.sh video --platform cuda      # Wan2.1 video on NVIDIA                   -> env "ultraedit-video"
 #   bash env/install.sh audio --rocm 7.1           # sound + speech on MI300 / MI355X          -> env "ultraedit-audio"
 #   bash env/install.sh 3d --name my3d             # TRELLIS 3D (also clones TRELLIS)          -> env "my3d"
+#   bash env/install.sh eval                       # judges / metrics of evaluation/           -> env "ultraedit-eval"
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -21,6 +22,11 @@ Groups (one environment each: they pin different diffusers / transformers versio
   video   Wan2.1 video editing                                           (ultraedit-video)
   audio   TangoFlux sound and F5-TTS speech editing                      (ultraedit-audio)
   3d      TRELLIS 3D editing; also clones TRELLIS at the pinned commit   (ultraedit-3d)
+  eval        judges and metrics of evaluation/ (SPRITE, PIE-Bench)      (ultraedit-eval)
+  eval-video  judges and metrics of evaluation/video/ (FiVE-Bench,
+              NRVBench, IVEBench)                                         (ultraedit-eval-video)
+              The evaluation groups only score outputs; the edits themselves are made in the image / video env.
+              They skip Jupyter.
 
 Options
   --platform rocm|cuda   GPU platform (default: detected; NVIDIA if nvidia-smi works, AMD if /dev/kfd exists)
@@ -69,7 +75,11 @@ case "$GROUP" in
     video) REQS=(video.txt); TORCH_EXTRA=(torchvision); DEFAULT_NAME=ultraedit-video ;;
     audio) REQS=(speech.txt audio.txt); TORCH_EXTRA=(torchaudio); DEFAULT_NAME=ultraedit-audio ;;
     3d|threed) GROUP=3d; REQS=(threed.txt); TORCH_EXTRA=(torchvision); DEFAULT_NAME=ultraedit-3d ;;
-    *) die "unknown group '$GROUP' (image | video | audio | 3d)" ;;
+    # evaluation: two envs, because eval.txt and eval_video.txt pin different numpy / Pillow versions
+    eval) REQS=(eval.txt); TORCH_EXTRA=(torchvision); DEFAULT_NAME=ultraedit-eval; NOTEBOOK=0 ;;
+    eval-video|eval_video) GROUP=eval-video; REQS=(eval_video.txt); TORCH_EXTRA=(torchvision)
+        DEFAULT_NAME=ultraedit-eval-video; NOTEBOOK=0 ;;
+    *) die "unknown group '$GROUP' (image | video | audio | 3d | eval | eval-video)" ;;
 esac
 for f in "${REQS[@]}" notebook.txt; do [[ -f "$REQ/$f" ]] || die "missing $REQ/$f"; done
 [[ -z "$NAME" && -z "$PREFIX" ]] && NAME="$DEFAULT_NAME"
@@ -152,10 +162,20 @@ run "${PIP[@]}" install "${TORCH_PKGS[@]}" --index-url "$INDEX"
 
 # 2. the group's pinned packages; the constraint keeps pip from replacing the platform's torch
 REQ_ARGS=(); for f in "${REQS[@]}"; do REQ_ARGS+=(-r "$REQ/$f"); done
+if [[ "$GROUP" == eval-video ]]; then
+    # pyiqa (NIQE) declares transformers >= 5, but the judges need the pinned 4.57.1 (NIQE does not use transformers):
+    # install everything else, then pyiqa without its dependency list
+    PYIQA="$(grep -oiE 'pyiqa==[0-9][0-9a-z.]*' "$REQ/eval_video.txt" | head -n 1)"   # pinned line or header note
+    PYIQA="${PYIQA:-pyiqa==0.1.16}"
+    grep -viE '^pyiqa==' "$REQ/eval_video.txt" > "$TMP/eval_video.txt"
+    REQ_ARGS=(-r "$TMP/eval_video.txt")
+fi
 run "${PIP[@]}" install "${REQ_ARGS[@]}" -c "$TMP/torch.txt"
 if [[ "$GROUP" == audio ]]; then
     # f5-tts without its dependency list (gradio, bitsandbytes, ...); speech.txt has what inference imports
     run "${PIP[@]}" install --no-deps "f5-tts==1.1.22"
+elif [[ "$GROUP" == eval-video ]]; then
+    run "${PIP[@]}" install --no-deps "$PYIQA"
 fi
 
 # 3. this repository, editable (dependencies are already pinned above)
@@ -211,6 +231,13 @@ fi
 if [[ "$GROUP" == image ]]; then
     echo "Model weights are downloaded on first use; to fetch them now: python env/download_models.py image sd3"
     echo "(sd3: Stable Diffusion 3 Medium, used only by notebook 03 and scripts/edit_sd3.py)"
+elif [[ "$GROUP" == eval ]]; then
+    echo "This env runs the judges and metrics of evaluation/ (see evaluation/README.md); the edits are made in the"
+    echo "image env. Judge weights (about 86 GB): python env/download_models.py eval"
+elif [[ "$GROUP" == eval-video ]]; then
+    echo "This env runs the metrics of evaluation/video/ (see evaluation/video/README.md and"
+    echo "env/requirements/eval_video.md for the benchmarks' own evaluation code); the edits are made in the video env."
+    echo "Weights (about 222 GB; + 147 GB for the 72B judge): python env/download_models.py eval-video [eval-video-72b]"
 else
     echo "Model weights are downloaded on first use; to fetch them now: python env/download_models.py $GROUP"
 fi

@@ -8,8 +8,12 @@ dist/
 # Jupyter
 .ipynb_checkpoints/
 
-# Results written by the scripts and notebooks
+# Results written by the scripts, notebooks and evaluation commands
 outputs/
+/runs/
+/results/
+/eval/
+/video_benchmarks/
 
 # Lossless video clips, downloaded on demand from the Hugging Face dataset (ultraedit.video.fetch_clips)
 examples/video/clips/

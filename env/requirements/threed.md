@@ -20,7 +20,7 @@ pip install torch==2.8.0+rocm6.4 torchvision==0.23.0+rocm6.4 --index-url https:/
 # NVIDIA (CUDA 12.8):
 # pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cu128
 pip install -r env/requirements/threed.txt
-pip install -r env/requirements/notebook.txt          # notebook 06 and the tests
+pip install -r env/requirements/notebook.txt          # notebook 06
 ```
 
 ## 2. TRELLIS code (pinned commit, with the FlexiCubes submodule)

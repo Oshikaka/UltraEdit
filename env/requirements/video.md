@@ -1,8 +1,8 @@
 # Video environment
 
 - **Packages**: `video.txt` on top of torch 2.8.0 + torchvision 0.23.0 (diffusers 0.34.0, tested; `WanPipeline` needs
-  at least 0.33, so this is a separate environment from the image one, which pins diffusers 0.30.1). Notebook and
-  tests: `pip install -r env/requirements/notebook.txt`.
+  at least 0.33, so this is a separate environment from the image one, which pins diffusers 0.30.1). For the
+  notebook: `pip install -r env/requirements/notebook.txt`.
 - **Weights**: `Wan-AI/Wan2.1-T2V-1.3B-Diffusers` (about 29 GB with the umT5 text encoder) is downloaded from the
   Hugging Face Hub on first use; set `HF_HUB_OFFLINE=1` on machines without internet once it is cached.
 - **Example clips**: the lossless source clips of the examples (`examples/video/clips/*.mkv`, 123 MB) are in the
